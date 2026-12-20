@@ -1,0 +1,174 @@
+@use "sass:list";
+@use "../variables" as *;
+
+// Deel 12: einde (Figma: Instagram story - 18 -> 19, samen in één scherm)
+//   0 - 3 s:  "Thanks for being with us..." faadt in en weer uit
+//   vanaf 3,4 s: RECAP verschijnt, de 5 gekleurde rijen schuiven één voor één binnen,
+//   daarna de SHARE-knop. Het laatste scherm blijft staan als het balkje vol is.
+$fase-2: 3.4s;
+$rij-top: 479.81;
+// Hoogtes per rij zoals in Figma (479.81 -> 711.45 -> 975 -> 1224.45 -> 1483.41 -> 1728.59)
+$rij-hoogtes: (231.64, 263.55, 249.45, 258.96, 245.18);
+
+.einde {
+  display: block;
+  text-align: center;
+}
+
+.einde__bedankt {
+  position: absolute;
+  top: cq(534.88);
+  left: 50%;
+  width: cq(940);
+  translate: -50% -50%;
+  font-family: $font-tekst;
+  font-size: cq(96);
+  line-height: 1;
+  opacity: 0;
+}
+
+.einde__titel {
+  position: absolute;
+  top: cq(355.17);
+  left: 50%;
+  translate: -50% -50%;
+  margin: 0;
+  font-family: $font-titel;
+  font-size: cq(128);
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.einde__lijst {
+  position: absolute;
+  top: cq($rij-top);
+  left: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: clip; // rijen schuiven van buiten beeld binnen (onderste lijn blijft zichtbaar)
+}
+
+.einde__rij {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 cq(71);
+  background-color: var(--kleur);
+  color: #262626;
+  font-family: $font-titel;
+  white-space: nowrap;
+  translate: -100% 0;
+
+  &--groen {
+    --kleur: #{$kleur-neon};
+  }
+  &--roze {
+    --kleur: #ff0080;
+  }
+  &--paars {
+    --kleur: #8436ea;
+  }
+  &--blauw {
+    --kleur: #0134ff;
+    color: #bebebe;
+  }
+  &--cyaan {
+    --kleur: #0ff;
+    // Witte lijn onder de laatste rij (Figma: Line 14)
+    box-shadow: 0 max(1px, #{cq(1)}) 0 $kleur-licht;
+  }
+
+  @for $i from 1 through 5 {
+    &:nth-child(#{$i}) {
+      height: cq(list.nth($rij-hoogtes, $i));
+    }
+  }
+}
+
+.einde__nummer {
+  font-size: cq(64);
+  line-height: normal;
+}
+
+.einde__waarde {
+  font-size: cq(32);
+  line-height: normal;
+}
+
+.einde__deel {
+  position: absolute;
+  top: cq(1774.48);
+  left: cq(403.5);
+  opacity: 0;
+  visibility: hidden; // niet klikbaar zolang hij nog niet zichtbaar is
+}
+
+// ----- Animaties -----
+.screen.is-actief {
+  .einde__bedankt {
+    animation:
+      fade-omhoog 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both,
+      einde-uit 0.5s ease-in #{$fase-2 - 0.6s} forwards;
+  }
+
+  .einde__titel {
+    animation: fade-omhoog 1.2s cubic-bezier(0.22, 1, 0.36, 1) $fase-2 both;
+  }
+
+  .einde__rij {
+    animation: einde-rij 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(#{$fase-2 + 0.2s} + var(--i) * 0.15s) both;
+  }
+
+  .einde__deel {
+    animation: einde-knop 0.8s cubic-bezier(0.22, 1, 0.36, 1) #{$fase-2 + 1.4s} both;
+  }
+}
+
+@keyframes einde-uit {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes einde-rij {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes einde-knop {
+  from {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(#{cq(60)});
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+// Minder beweging: rijen faden in plaats van te schuiven
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-actief .einde__rij {
+    translate: 0 0;
+    animation: einde-fade 0.3s ease calc(#{$fase-2} + var(--i) * 0.1s) both;
+  }
+}
+
+@keyframes einde-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

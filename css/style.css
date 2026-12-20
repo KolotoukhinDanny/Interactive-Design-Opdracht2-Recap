@@ -16,7 +16,7 @@ body {
   place-items: center;
   min-height: 100dvh;
   overflow: hidden;
-  background-color: #0c0c0c;
+  background-color: #1c1c1c;
   color: #fff;
   font-family: system-ui, sans-serif;
 }
@@ -205,7 +205,8 @@ body {
   translate: 0 0;
 }
 
-.pauze-knop {
+.pauze-knop,
+.geluid-knop {
   position: absolute;
   z-index: 20;
   top: 9.5481481481cqw;
@@ -221,20 +222,25 @@ body {
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-.pauze-knop svg {
+.pauze-knop svg,
+.geluid-knop svg {
   width: 3.3333333333cqw;
   height: 3.3333333333cqw;
   fill: currentColor;
 }
-.pauze-knop:hover, .pauze-knop:focus-visible {
+.pauze-knop:hover, .pauze-knop:focus-visible,
+.geluid-knop:hover,
+.geluid-knop:focus-visible {
   background-color: #fff;
   color: #000;
 }
-.pauze-knop:focus-visible {
+.pauze-knop:focus-visible,
+.geluid-knop:focus-visible {
   outline: 0.3703703704cqw solid #fff;
   outline-offset: 0.5555555556cqw;
 }
-.pauze-knop:active {
+.pauze-knop:active,
+.geluid-knop:active {
   translate: 0.2777777778cqw 0.2777777778cqw;
   box-shadow: 0.2777777778cqw 0.2777777778cqw 0 0 #595959;
 }
@@ -245,6 +251,19 @@ body {
 }
 
 .pauze-knop[aria-pressed=true] .pauze-knop__speel {
+  display: block;
+}
+
+.geluid-knop {
+  right: 15.5555555556cqw;
+}
+
+.geluid-knop__uit,
+.geluid-knop[aria-pressed=true] .geluid-knop__aan {
+  display: none;
+}
+
+.geluid-knop[aria-pressed=true] .geluid-knop__uit {
   display: block;
 }
 
@@ -2903,5 +2922,1248 @@ body {
   .wereld__boog path {
     visibility: visible;
     stroke-dasharray: 1 1;
+  }
+}
+@keyframes trappen-klim {
+  0% {
+    translate: 0 0;
+  }
+  25.548% {
+    translate: 0 0.8333333333cqw;
+  }
+  25.947% {
+    translate: 0 1.6666666667cqw;
+  }
+  26.226% {
+    translate: 0 2.5cqw;
+  }
+  26.458% {
+    translate: 0 3.3333333333cqw;
+  }
+  26.657% {
+    translate: 0 4.1666666667cqw;
+  }
+  26.839% {
+    translate: 0 5cqw;
+  }
+  27.001% {
+    translate: 0 5.8333333333cqw;
+  }
+  27.159% {
+    translate: 0 6.6666666667cqw;
+  }
+  27.303% {
+    translate: 0 7.5cqw;
+  }
+  27.442% {
+    translate: 0 8.3333333333cqw;
+  }
+  27.577% {
+    translate: 0 9.1666666667cqw;
+  }
+  27.707% {
+    translate: 0 10cqw;
+  }
+  27.832% {
+    translate: 0 10.8333333333cqw;
+  }
+  27.953% {
+    translate: 0 11.6666666667cqw;
+  }
+  28.069% {
+    translate: 0 12.5cqw;
+  }
+  28.185% {
+    translate: 0 13.3333333333cqw;
+  }
+  28.296% {
+    translate: 0 14.1666666667cqw;
+  }
+  28.408% {
+    translate: 0 15cqw;
+  }
+  28.515% {
+    translate: 0 15.8333333333cqw;
+  }
+  28.621% {
+    translate: 0 16.6666666667cqw;
+  }
+  28.728% {
+    translate: 0 17.5cqw;
+  }
+  28.835% {
+    translate: 0 18.3333333333cqw;
+  }
+  28.937% {
+    translate: 0 19.1666666667cqw;
+  }
+  29.039% {
+    translate: 0 20cqw;
+  }
+  29.141% {
+    translate: 0 20.8333333333cqw;
+  }
+  29.244% {
+    translate: 0 21.6666666667cqw;
+  }
+  29.346% {
+    translate: 0 22.5cqw;
+  }
+  29.443% {
+    translate: 0 23.3333333333cqw;
+  }
+  29.545% {
+    translate: 0 24.1666666667cqw;
+  }
+  29.647% {
+    translate: 0 25cqw;
+  }
+  29.745% {
+    translate: 0 25.8333333333cqw;
+  }
+  29.847% {
+    translate: 0 26.6666666667cqw;
+  }
+  29.945% {
+    translate: 0 27.5cqw;
+  }
+  30.047% {
+    translate: 0 28.3333333333cqw;
+  }
+  30.149% {
+    translate: 0 29.1666666667cqw;
+  }
+  30.251% {
+    translate: 0 30cqw;
+  }
+  30.353% {
+    translate: 0 30.8333333333cqw;
+  }
+  30.455% {
+    translate: 0 31.6666666667cqw;
+  }
+  30.562% {
+    translate: 0 32.5cqw;
+  }
+  30.669% {
+    translate: 0 33.3333333333cqw;
+  }
+  30.776% {
+    translate: 0 34.1666666667cqw;
+  }
+  30.883% {
+    translate: 0 35cqw;
+  }
+  30.994% {
+    translate: 0 35.8333333333cqw;
+  }
+  31.105% {
+    translate: 0 36.6666666667cqw;
+  }
+  31.221% {
+    translate: 0 37.5cqw;
+  }
+  31.338% {
+    translate: 0 38.3333333333cqw;
+  }
+  31.458% {
+    translate: 0 39.1666666667cqw;
+  }
+  31.584% {
+    translate: 0 40cqw;
+  }
+  31.714% {
+    translate: 0 40.8333333333cqw;
+  }
+  31.848% {
+    translate: 0 41.6666666667cqw;
+  }
+  31.988% {
+    translate: 0 42.5cqw;
+  }
+  32.131% {
+    translate: 0 43.3333333333cqw;
+  }
+  32.289% {
+    translate: 0 44.1666666667cqw;
+  }
+  32.452% {
+    translate: 0 45cqw;
+  }
+  32.633% {
+    translate: 0 45.8333333333cqw;
+  }
+  32.832% {
+    translate: 0 46.6666666667cqw;
+  }
+  33.065% {
+    translate: 0 47.5cqw;
+  }
+  33.343% {
+    translate: 0 48.3333333333cqw;
+  }
+  33.742% {
+    translate: 0 49.1666666667cqw;
+  }
+  36.976% {
+    translate: 0 50cqw;
+  }
+  37.376% {
+    translate: 0 50.8333333333cqw;
+  }
+  37.654% {
+    translate: 0 51.6666666667cqw;
+  }
+  37.886% {
+    translate: 0 52.5cqw;
+  }
+  38.086% {
+    translate: 0 53.3333333333cqw;
+  }
+  38.267% {
+    translate: 0 54.1666666667cqw;
+  }
+  38.430% {
+    translate: 0 55cqw;
+  }
+  38.587% {
+    translate: 0 55.8333333333cqw;
+  }
+  38.731% {
+    translate: 0 56.6666666667cqw;
+  }
+  38.871% {
+    translate: 0 57.5cqw;
+  }
+  39.005% {
+    translate: 0 58.3333333333cqw;
+  }
+  39.135% {
+    translate: 0 59.1666666667cqw;
+  }
+  39.261% {
+    translate: 0 60cqw;
+  }
+  39.381% {
+    translate: 0 60.8333333333cqw;
+  }
+  39.498% {
+    translate: 0 61.6666666667cqw;
+  }
+  39.614% {
+    translate: 0 62.5cqw;
+  }
+  39.725% {
+    translate: 0 63.3333333333cqw;
+  }
+  39.836% {
+    translate: 0 64.1666666667cqw;
+  }
+  39.943% {
+    translate: 0 65cqw;
+  }
+  40.050% {
+    translate: 0 65.8333333333cqw;
+  }
+  40.157% {
+    translate: 0 66.6666666667cqw;
+  }
+  40.264% {
+    translate: 0 67.5cqw;
+  }
+  40.366% {
+    translate: 0 68.3333333333cqw;
+  }
+  40.468% {
+    translate: 0 69.1666666667cqw;
+  }
+  40.570% {
+    translate: 0 70cqw;
+  }
+  40.672% {
+    translate: 0 70.8333333333cqw;
+  }
+  40.774% {
+    translate: 0 71.6666666667cqw;
+  }
+  40.872% {
+    translate: 0 72.5cqw;
+  }
+  40.974% {
+    translate: 0 73.3333333333cqw;
+  }
+  41.076% {
+    translate: 0 74.1666666667cqw;
+  }
+  41.174% {
+    translate: 0 75cqw;
+  }
+  41.276% {
+    translate: 0 75.8333333333cqw;
+  }
+  41.373% {
+    translate: 0 76.6666666667cqw;
+  }
+  41.475% {
+    translate: 0 77.5cqw;
+  }
+  41.578% {
+    translate: 0 78.3333333333cqw;
+  }
+  41.680% {
+    translate: 0 79.1666666667cqw;
+  }
+  41.782% {
+    translate: 0 80cqw;
+  }
+  41.884% {
+    translate: 0 80.8333333333cqw;
+  }
+  41.991% {
+    translate: 0 81.6666666667cqw;
+  }
+  42.097% {
+    translate: 0 82.5cqw;
+  }
+  42.204% {
+    translate: 0 83.3333333333cqw;
+  }
+  42.311% {
+    translate: 0 84.1666666667cqw;
+  }
+  42.422% {
+    translate: 0 85cqw;
+  }
+  42.534% {
+    translate: 0 85.8333333333cqw;
+  }
+  42.650% {
+    translate: 0 86.6666666667cqw;
+  }
+  42.766% {
+    translate: 0 87.5cqw;
+  }
+  42.887% {
+    translate: 0 88.3333333333cqw;
+  }
+  43.012% {
+    translate: 0 89.1666666667cqw;
+  }
+  43.142% {
+    translate: 0 90cqw;
+  }
+  43.277% {
+    translate: 0 90.8333333333cqw;
+  }
+  43.416% {
+    translate: 0 91.6666666667cqw;
+  }
+  43.560% {
+    translate: 0 92.5cqw;
+  }
+  43.718% {
+    translate: 0 93.3333333333cqw;
+  }
+  43.880% {
+    translate: 0 94.1666666667cqw;
+  }
+  44.061% {
+    translate: 0 95cqw;
+  }
+  44.261% {
+    translate: 0 95.8333333333cqw;
+  }
+  44.493% {
+    translate: 0 96.6666666667cqw;
+  }
+  44.772% {
+    translate: 0 97.5cqw;
+  }
+  45.171% {
+    translate: 0 98.3333333333cqw;
+  }
+  48.797% {
+    translate: 0 99.1666666667cqw;
+  }
+  49.487% {
+    translate: 0 100cqw;
+  }
+  49.957% {
+    translate: 0 100.8333333333cqw;
+  }
+  50.347% {
+    translate: 0 101.6666666667cqw;
+  }
+  50.687% {
+    translate: 0 102.5cqw;
+  }
+  50.987% {
+    translate: 0 103.3333333333cqw;
+  }
+  51.267% {
+    translate: 0 104.1666666667cqw;
+  }
+  51.527% {
+    translate: 0 105cqw;
+  }
+  51.777% {
+    translate: 0 105.8333333333cqw;
+  }
+  52.007% {
+    translate: 0 106.6666666667cqw;
+  }
+  52.227% {
+    translate: 0 107.5cqw;
+  }
+  52.437% {
+    translate: 0 108.3333333333cqw;
+  }
+  52.637% {
+    translate: 0 109.1666666667cqw;
+  }
+  52.837% {
+    translate: 0 110cqw;
+  }
+  53.027% {
+    translate: 0 110.8333333333cqw;
+  }
+  53.217% {
+    translate: 0 111.6666666667cqw;
+  }
+  53.397% {
+    translate: 0 112.5cqw;
+  }
+  53.577% {
+    translate: 0 113.3333333333cqw;
+  }
+  53.747% {
+    translate: 0 114.1666666667cqw;
+  }
+  53.917% {
+    translate: 0 115cqw;
+  }
+  54.087% {
+    translate: 0 115.8333333333cqw;
+  }
+  54.247% {
+    translate: 0 116.6666666667cqw;
+  }
+  54.407% {
+    translate: 0 117.5cqw;
+  }
+  54.567% {
+    translate: 0 118.3333333333cqw;
+  }
+  54.727% {
+    translate: 0 119.1666666667cqw;
+  }
+  54.877% {
+    translate: 0 120cqw;
+  }
+  55.027% {
+    translate: 0 120.8333333333cqw;
+  }
+  55.187% {
+    translate: 0 121.6666666667cqw;
+  }
+  55.327% {
+    translate: 0 122.5cqw;
+  }
+  55.477% {
+    translate: 0 123.3333333333cqw;
+  }
+  55.627% {
+    translate: 0 124.1666666667cqw;
+  }
+  55.767% {
+    translate: 0 125cqw;
+  }
+  55.917% {
+    translate: 0 125.8333333333cqw;
+  }
+  56.057% {
+    translate: 0 126.6666666667cqw;
+  }
+  56.197% {
+    translate: 0 127.5cqw;
+  }
+  56.337% {
+    translate: 0 128.3333333333cqw;
+  }
+  56.487% {
+    translate: 0 129.1666666667cqw;
+  }
+  56.627% {
+    translate: 0 130cqw;
+  }
+  56.757% {
+    translate: 0 130.8333333333cqw;
+  }
+  56.897% {
+    translate: 0 131.6666666667cqw;
+  }
+  57.037% {
+    translate: 0 132.5cqw;
+  }
+  57.177% {
+    translate: 0 133.3333333333cqw;
+  }
+  57.317% {
+    translate: 0 134.1666666667cqw;
+  }
+  57.447% {
+    translate: 0 135cqw;
+  }
+  57.587% {
+    translate: 0 135.8333333333cqw;
+  }
+  57.727% {
+    translate: 0 136.6666666667cqw;
+  }
+  57.867% {
+    translate: 0 137.5cqw;
+  }
+  57.997% {
+    translate: 0 138.3333333333cqw;
+  }
+  58.137% {
+    translate: 0 139.1666666667cqw;
+  }
+  58.277% {
+    translate: 0 140cqw;
+  }
+  58.407% {
+    translate: 0 140.8333333333cqw;
+  }
+  58.547% {
+    translate: 0 141.6666666667cqw;
+  }
+  58.687% {
+    translate: 0 142.5cqw;
+  }
+  58.827% {
+    translate: 0 143.3333333333cqw;
+  }
+  58.967% {
+    translate: 0 144.1666666667cqw;
+  }
+  59.097% {
+    translate: 0 145cqw;
+  }
+  59.237% {
+    translate: 0 145.8333333333cqw;
+  }
+  59.387% {
+    translate: 0 146.6666666667cqw;
+  }
+  59.527% {
+    translate: 0 147.5cqw;
+  }
+  59.667% {
+    translate: 0 148.3333333333cqw;
+  }
+  59.807% {
+    translate: 0 149.1666666667cqw;
+  }
+  59.957% {
+    translate: 0 150cqw;
+  }
+  60.097% {
+    translate: 0 150.8333333333cqw;
+  }
+  60.247% {
+    translate: 0 151.6666666667cqw;
+  }
+  60.397% {
+    translate: 0 152.5cqw;
+  }
+  60.537% {
+    translate: 0 153.3333333333cqw;
+  }
+  60.697% {
+    translate: 0 154.1666666667cqw;
+  }
+  60.847% {
+    translate: 0 155cqw;
+  }
+  60.997% {
+    translate: 0 155.8333333333cqw;
+  }
+  61.157% {
+    translate: 0 156.6666666667cqw;
+  }
+  61.317% {
+    translate: 0 157.5cqw;
+  }
+  61.477% {
+    translate: 0 158.3333333333cqw;
+  }
+  61.637% {
+    translate: 0 159.1666666667cqw;
+  }
+  61.807% {
+    translate: 0 160cqw;
+  }
+  61.977% {
+    translate: 0 160.8333333333cqw;
+  }
+  62.147% {
+    translate: 0 161.6666666667cqw;
+  }
+  62.327% {
+    translate: 0 162.5cqw;
+  }
+  62.507% {
+    translate: 0 163.3333333333cqw;
+  }
+  62.697% {
+    translate: 0 164.1666666667cqw;
+  }
+  62.887% {
+    translate: 0 165cqw;
+  }
+  63.087% {
+    translate: 0 165.8333333333cqw;
+  }
+  63.287% {
+    translate: 0 166.6666666667cqw;
+  }
+  63.497% {
+    translate: 0 167.5cqw;
+  }
+  63.717% {
+    translate: 0 168.3333333333cqw;
+  }
+  63.947% {
+    translate: 0 169.1666666667cqw;
+  }
+  64.197% {
+    translate: 0 170cqw;
+  }
+  64.457% {
+    translate: 0 170.8333333333cqw;
+  }
+  64.737% {
+    translate: 0 171.6666666667cqw;
+  }
+  65.037% {
+    translate: 0 172.5cqw;
+  }
+  65.377% {
+    translate: 0 173.3333333333cqw;
+  }
+  65.767% {
+    translate: 0 174.1666666667cqw;
+  }
+  66.237% {
+    translate: 0 175cqw;
+  }
+  66.927% {
+    translate: 0 175.8333333333cqw;
+  }
+  100% {
+    translate: 0 175.8333333333cqw;
+  }
+}
+.trappen {
+  display: block;
+  text-align: center;
+}
+
+.trappen__titel {
+  position: absolute;
+  top: 30.3296296296cqw;
+  left: 50%;
+  translate: -50% 0;
+  font-family: "Teko", sans-serif;
+  font-size: 8.8888888889cqw;
+  line-height: 1;
+  white-space: nowrap;
+  --vertraging: 0.1s;
+}
+
+.trappen__venster {
+  position: absolute;
+  top: 40.3703703704cqw;
+  left: 0;
+  width: 100cqw;
+  height: 137.4074074074cqw;
+  overflow: hidden;
+}
+
+.trappen__inhoud {
+  position: absolute;
+  top: -37.037037037cqw;
+  left: 0;
+  width: 100cqw;
+  height: 177.7777777778cqw;
+}
+
+.trappen__trap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.trappen__tree {
+  opacity: 0;
+}
+
+.trappen__getal,
+.trappen__eenheid {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+.trappen__getal {
+  top: -92.5cqw;
+  font-family: "superscore-xwide-vf", sans-serif;
+  font-size: 11.8518518519cqw;
+  line-height: normal;
+  color: #0034ff;
+}
+
+.trappen__eenheid {
+  top: -77.6851851852cqw;
+  font-family: "Teko", sans-serif;
+  font-size: 8.8888888889cqw;
+  line-height: 1;
+}
+
+.screen.is-actief .trappen__tree {
+  animation: trappen-aan 0.05s linear var(--t) both;
+}
+.screen.is-actief .trappen__inhoud {
+  animation: trappen-klim 7s step-end both;
+}
+
+@keyframes trappen-aan {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-actief .trappen__tree {
+    animation: none;
+    opacity: 1;
+  }
+  .screen.is-actief .trappen__inhoud {
+    animation: none;
+    translate: 0 175.8333333333cqw;
+  }
+}
+.quiz {
+  display: block;
+  text-align: center;
+}
+
+.quiz__vraag {
+  position: absolute;
+  top: 31.8740740741cqw;
+  left: 50%;
+  width: 87.037037037cqw;
+  translate: -50% 0;
+  font-family: "Teko", sans-serif;
+  font-size: 8.8888888889cqw;
+  line-height: 1;
+  --vertraging: 0.1s;
+}
+
+.quiz__antwoord {
+  position: absolute;
+  left: 37.3611111111cqw;
+  opacity: 0;
+}
+.quiz__antwoord:nth-child(1) {
+  top: 67.7657407407cqw;
+  --vertraging: 0.6s;
+}
+.quiz__antwoord:nth-child(2) {
+  top: 79.2351851852cqw;
+  --vertraging: 0.75s;
+}
+.quiz__antwoord:nth-child(3) {
+  top: 90.7046296296cqw;
+  --vertraging: 0.9s;
+}
+
+.quiz__feedback {
+  position: absolute;
+  top: 111.1111111111cqw;
+  left: 50%;
+  width: 87.037037037cqw;
+  translate: -50% 0;
+  font-family: "Teko", sans-serif;
+  font-size: 5.9259259259cqw;
+  line-height: 1;
+}
+
+.quiz.is-beantwoord .quiz__antwoord {
+  opacity: 1;
+  cursor: default;
+}
+.quiz.is-beantwoord .knop__label {
+  translate: 0 0;
+}
+.quiz.is-beantwoord .knop__label--hover {
+  display: none;
+}
+
+.quiz__antwoord.is-juist {
+  border-color: #0034ff;
+  background-color: #0034ff;
+  box-shadow: 0.7407407407cqw 0.7407407407cqw 0 0 color-mix(in srgb, #0034ff 45%, black);
+}
+
+.quiz__antwoord.is-fout {
+  border-color: #595959;
+  background-color: #000;
+}
+.quiz__antwoord.is-fout .knop__label {
+  color: #595959;
+}
+
+.screen.is-actief .quiz__antwoord {
+  animation: fade-omhoog 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--vertraging, 0s) both;
+}
+.screen.is-actief .quiz__antwoord.is-juist {
+  animation: quiz-juist 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.screen.is-actief .quiz__antwoord.is-fout {
+  animation: quiz-fout 1.4s ease-in-out both;
+}
+.screen.is-actief .quiz__feedback:not(:empty) {
+  animation: fade-omhoog 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes quiz-juist {
+  0% {
+    scale: 1;
+  }
+  25% {
+    scale: 1.12;
+  }
+  45%, 100% {
+    scale: 1;
+  }
+}
+@keyframes quiz-fout {
+  0%, 30%, 100% {
+    translate: 0 0;
+  }
+  6%, 18% {
+    translate: -1.1111111111cqw 0;
+  }
+  12%, 24% {
+    translate: 1.1111111111cqw 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-actief .quiz__antwoord {
+    animation: fade-omhoog 0.3s ease both;
+  }
+  .screen.is-actief .quiz__antwoord.is-juist,
+  .screen.is-actief .quiz__antwoord.is-fout {
+    animation: quiz-stil 1.4s linear both;
+  }
+}
+@keyframes quiz-stil {
+  to {
+    opacity: 1;
+  }
+}
+.quiz--wekker .quiz__vraag {
+  top: 29.3740740741cqw;
+}
+.quiz--wekker .quiz__antwoord:nth-child(1) {
+  top: 51.4009259259cqw;
+}
+.quiz--wekker .quiz__antwoord:nth-child(2) {
+  top: 62.8703703704cqw;
+}
+.quiz--wekker .quiz__antwoord:nth-child(3) {
+  top: 74.3398148148cqw;
+}
+.quiz--wekker .quiz__feedback {
+  top: 89.8148148148cqw;
+}
+
+.gebouwen {
+  display: block;
+  text-align: center;
+}
+
+.gebouwen__titel {
+  position: absolute;
+  top: 31.9990740741cqw;
+  left: 50%;
+  width: 79.7222222222cqw;
+  translate: -50% 0;
+  font-family: "Teko", sans-serif;
+  font-size: 8.8888888889cqw;
+  line-height: 1;
+  --vertraging: 0.1s;
+}
+
+.gebouwen__skyline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gebouwen__gebouw--pop {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gebouwen__aantal {
+  position: absolute;
+  top: 120.1203703704cqw;
+  left: 49.8148148148cqw;
+  translate: -50% 0;
+  font-family: "superscore-xwide-vf", sans-serif;
+  font-size: 11.8518518519cqw;
+  line-height: normal;
+  color: #0134ff;
+  white-space: nowrap;
+  --vertraging: 2.2s;
+}
+
+.screen.is-actief .gebouwen__gebouw--pop {
+  animation: gebouwen-pop 0.5s cubic-bezier(0.45, 1.45, 0.8, 1) var(--t) forwards;
+}
+.screen.is-actief .gebouwen__rij {
+  animation: gebouwen-schuif 3.3s steps(33, end) 2.6s infinite;
+}
+
+@keyframes gebouwen-pop {
+  from {
+    opacity: 1;
+    transform: translateY(230px) scale(0.15);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes gebouwen-schuif {
+  to {
+    transform: translateX(-297px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-actief .gebouwen__gebouw--pop {
+    animation: gebouwen-fade 0.3s ease var(--t) both;
+  }
+  .screen.is-actief .gebouwen__rij {
+    animation: none;
+  }
+}
+@keyframes gebouwen-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.aarde {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aarde__bol {
+  position: absolute;
+  left: -14.0277777778cqw;
+  top: 124.0277777778cqw;
+  width: 128.0555555556cqw;
+  height: auto;
+  will-change: transform;
+}
+
+.aarde__baan {
+  position: absolute;
+  left: -27.7777777778cqw;
+  top: 110.2777777778cqw;
+  width: 155.5555555556cqw;
+  height: 155.5555555556cqw;
+  will-change: transform;
+}
+
+.aarde__zon,
+.aarde__maan {
+  position: absolute;
+  height: auto;
+}
+
+.aarde__zon {
+  left: 69.5833333333cqw;
+  top: -8.1944444444cqw;
+  width: 16.3888888889cqw;
+}
+
+.aarde__maan {
+  left: 71.25cqw;
+  top: 149.0277777778cqw;
+  width: 13.0555555556cqw;
+}
+
+.screen.is-actief .aarde__bol {
+  animation: aarde-draai 20s linear var(--start, 0s) infinite;
+}
+.screen.is-actief .aarde__baan {
+  animation: aarde-baan 10s linear calc(var(--start, 0s) * 2) infinite;
+}
+
+@keyframes aarde-draai {
+  to {
+    rotate: -360deg;
+  }
+}
+@keyframes aarde-baan {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-actief .aarde__bol,
+  .screen.is-actief .aarde__baan {
+    animation: none;
+  }
+}
+.slaap,
+.wekker {
+  display: block;
+  text-align: center;
+}
+.slaap p,
+.wekker p {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.slaap__titel {
+  top: 29.3740740741cqw;
+  width: 79.7222222222cqw;
+  font-family: "Teko", sans-serif;
+  font-size: 8.8888888889cqw;
+  line-height: 1;
+  --vertraging: 0.1s;
+}
+
+.slaap__getal {
+  top: 57.4824074074cqw;
+  font-family: "superscore-xwide-vf", sans-serif;
+  font-size: 11.8518518519cqw;
+  line-height: normal;
+  color: #0ff;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  --vertraging: 0.5s;
+}
+
+.slaap__tekst {
+  top: 79.4990740741cqw;
+  width: 79.7222222222cqw;
+  font-family: "Teko", sans-serif;
+  font-size: 8.8888888889cqw;
+  line-height: 1;
+  --vertraging: 3.4s;
+}
+
+.wekker__titel {
+  top: 29.3740740741cqw;
+  width: 87.037037037cqw;
+  font-family: "Teko", sans-serif;
+  font-size: 8.8888888889cqw;
+  line-height: 1;
+  --vertraging: 0.1s;
+}
+
+.wekker__tijd {
+  top: 56.7703703704cqw;
+  font-family: "superscore-xwide-vf", sans-serif;
+  font-size: 11.8518518519cqw;
+  line-height: normal;
+  color: #0ff;
+  white-space: nowrap;
+  --vertraging: 0.8s;
+}
+
+.wekker__tekst {
+  top: 80.6824074074cqw;
+  width: 79.7222222222cqw;
+  font-family: "Teko", sans-serif;
+  font-size: 8.8888888889cqw;
+  line-height: 1;
+  --vertraging: 2s;
+}
+
+.einde {
+  display: block;
+  text-align: center;
+}
+
+.einde__bedankt {
+  position: absolute;
+  top: 49.5259259259cqw;
+  left: 50%;
+  width: 87.037037037cqw;
+  translate: -50% -50%;
+  font-family: "Teko", sans-serif;
+  font-size: 8.8888888889cqw;
+  line-height: 1;
+  opacity: 0;
+}
+
+.einde__titel {
+  position: absolute;
+  top: 32.8861111111cqw;
+  left: 50%;
+  translate: -50% -50%;
+  margin: 0;
+  font-family: "superscore-xwide-vf", sans-serif;
+  font-size: 11.8518518519cqw;
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.einde__lijst {
+  position: absolute;
+  top: 44.4268518519cqw;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: clip;
+}
+
+.einde__rij {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6.5740740741cqw;
+  background-color: var(--kleur);
+  color: #262626;
+  font-family: "superscore-xwide-vf", sans-serif;
+  white-space: nowrap;
+  translate: -100% 0;
+}
+.einde__rij--groen {
+  --kleur: #39ff14;
+}
+.einde__rij--roze {
+  --kleur: #ff0080;
+}
+.einde__rij--paars {
+  --kleur: #8436ea;
+}
+.einde__rij--blauw {
+  --kleur: #0134ff;
+  color: #bebebe;
+}
+.einde__rij--cyaan {
+  --kleur: #0ff;
+  box-shadow: 0 max(1px, 0.0925925926cqw) 0 #fff;
+}
+.einde__rij:nth-child(1) {
+  height: 21.4481481481cqw;
+}
+.einde__rij:nth-child(2) {
+  height: 24.4027777778cqw;
+}
+.einde__rij:nth-child(3) {
+  height: 23.0972222222cqw;
+}
+.einde__rij:nth-child(4) {
+  height: 23.9777777778cqw;
+}
+.einde__rij:nth-child(5) {
+  height: 22.7018518519cqw;
+}
+
+.einde__nummer {
+  font-size: 5.9259259259cqw;
+  line-height: normal;
+}
+
+.einde__waarde {
+  font-size: 2.962962963cqw;
+  line-height: normal;
+}
+
+.einde__deel {
+  position: absolute;
+  top: 164.3037037037cqw;
+  left: 37.3611111111cqw;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.screen.is-actief .einde__bedankt {
+  animation: fade-omhoog 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both, einde-uit 0.5s ease-in 2.8s forwards;
+}
+.screen.is-actief .einde__titel {
+  animation: fade-omhoog 1.2s cubic-bezier(0.22, 1, 0.36, 1) 3.4s both;
+}
+.screen.is-actief .einde__rij {
+  animation: einde-rij 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(3.6s + var(--i) * 0.15s) both;
+}
+.screen.is-actief .einde__deel {
+  animation: einde-knop 0.8s cubic-bezier(0.22, 1, 0.36, 1) 4.8s both;
+}
+
+@keyframes einde-uit {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes einde-rij {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes einde-knop {
+  from {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(5.5555555556cqw);
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-actief .einde__rij {
+    translate: 0 0;
+    animation: einde-fade 0.3s ease calc(3.4s + var(--i) * 0.1s) both;
+  }
+}
+@keyframes einde-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }

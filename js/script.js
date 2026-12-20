@@ -1,13 +1,25 @@
-"use strict";
+'use strict';
 
 // ===== Instellingen =====
 const TIK_MAX_MS = 200; // korter = tik (navigeren), langer = ingedrukt houden (pauze)
 const ZONE_TERUG = 0.3; // linkse 30% gaat terug, de rest gaat verder
 
+// Muziek
+const MUZIEK_VOLUME = 0.2; // zacht op de achtergrond
+
+// Quizgeluiden (Web Audio): kort en zacht
+const GELUID_VOLUME = 0.15;
+const GELUID_JUIST = [
+  { freq: 660, start: 0, duur: 0.12 }, // twee stijgende tonen
+  { freq: 990, start: 0.1, duur: 0.18 },
+];
+const GELUID_FOUT = [{ freq: 440, naar: 220, start: 0, duur: 0.2 }]; // één dalende toon
+const GELUID_GOLF = 'sine';
+
 // ===== Elementen =====
-const stage = document.querySelector(".stage");
-const schermen = [...document.querySelectorAll(".screen")];
-const progress = document.querySelector(".progress");
+const stage = document.querySelector('.stage');
+const schermen = [...document.querySelectorAll('.screen')];
+const progress = document.querySelector('.progress');
 
 // ===== Status =====
 let huidigScherm = 0;
@@ -16,15 +28,15 @@ let wachtOpAntwoord = false; // balkje is vol, maar het interactieve scherm wach
 let indrukStart = null; // tijdstip van pointerdown, null = niet ingedrukt
 
 // Media die mee pauzeren (Stap 4: muziek, Lottie-animaties)
-const muziek = document.querySelector("audio.muziek");
+const muziek = document.querySelector('audio.muziek');
 const lottieAnimaties = []; // push hier je Lottie-instanties in
 
 // ===== Stap 2: voortgangsbalkjes aanmaken (één per scherm) =====
 const balkjes = schermen.map(() => {
-  const balk = document.createElement("span");
-  balk.className = "progress__balk";
-  const vulling = document.createElement("span");
-  vulling.className = "progress__vulling";
+  const balk = document.createElement('span');
+  balk.className = 'progress__balk';
+  const vulling = document.createElement('span');
+  vulling.className = 'progress__vulling';
   balk.append(vulling);
   progress.append(balk);
   return balk;
@@ -38,21 +50,21 @@ function toonScherm(i) {
 
   schermen.forEach((scherm, index) => {
     const actief = index === huidigScherm;
-    scherm.classList.toggle("is-actief", actief);
-    scherm.setAttribute("aria-hidden", String(!actief));
+    scherm.classList.toggle('is-actief', actief);
+    scherm.setAttribute('aria-hidden', String(!actief));
   });
 
   balkjes.forEach((balk, index) => {
-    balk.classList.toggle("is-klaar", index < huidigScherm);
-    balk.classList.remove("is-actief");
+    balk.classList.toggle('is-klaar', index < huidigScherm);
+    balk.classList.remove('is-actief');
   });
 
   // Actief balkje herstarten vanaf 0 (ook bij teruggaan)
   const actieveBalk = balkjes[huidigScherm];
   const duur = Number(schermen[huidigScherm].dataset.duur) || 5000;
-  actieveBalk.style.setProperty("--duur", `${duur}ms`);
+  actieveBalk.style.setProperty('--duur', `${duur}ms`);
   void actieveBalk.offsetWidth; // reflow forceren zodat de animatie echt opnieuw start
-  actieveBalk.classList.add("is-actief");
+  actieveBalk.classList.add('is-actief');
 }
 
 function volgende() {
@@ -62,7 +74,7 @@ function volgende() {
 // Interactieve schermen: pas verder na een antwoord (ook niet via tikken of pijltjes)
 function magVerder() {
   const scherm = schermen[huidigScherm];
-  return !("interactief" in scherm.dataset) || beantwoord.has(huidigScherm);
+  return !('interactief' in scherm.dataset) || beantwoord.has(huidigScherm);
 }
 
 function vorige() {
@@ -70,9 +82,9 @@ function vorige() {
 }
 
 // ===== Stap 3: automatisch doorlopen, gestuurd door het balkje (één klok) =====
-progress.addEventListener("animationend", (e) => {
+progress.addEventListener('animationend', (e) => {
   // Alleen het balkje van het huidige scherm telt (oude events negeren)
-  if (e.animationName !== "vul") return;
+  if (e.animationName !== 'vul') return;
   if (e.target.parentElement !== balkjes[huidigScherm]) return;
 
   if (!magVerder()) {
@@ -93,8 +105,8 @@ let muziekLiep = false;
 let gepauzeerdMetKnop = false; // pauzeknop staat aan: loslaten na ingedrukt houden hervat niet
 
 function pauzeer() {
-  if (stage.classList.contains("is-gepauzeerd")) return; // al gepauzeerd
-  stage.classList.add("is-gepauzeerd");
+  if (stage.classList.contains('is-gepauzeerd')) return; // al gepauzeerd
+  stage.classList.add('is-gepauzeerd');
   muziekLiep = muziek ? !muziek.paused : false;
   muziek?.pause();
   lottieAnimaties.forEach((anim) => anim.pause());
@@ -102,35 +114,35 @@ function pauzeer() {
 
 function hervat() {
   if (gepauzeerdMetKnop) return;
-  stage.classList.remove("is-gepauzeerd");
+  stage.classList.remove('is-gepauzeerd');
   if (muziekLiep) muziek?.play();
   lottieAnimaties.forEach((anim) => anim.play());
 }
 
 // ===== Stap 5: zichtbare pauzeknop (WCAG 2.2.2) =====
-const pauzeKnop = document.querySelector(".pauze-knop");
+const pauzeKnop = document.querySelector('.pauze-knop');
 
-pauzeKnop.addEventListener("click", () => {
+pauzeKnop.addEventListener('click', () => {
   gepauzeerdMetKnop = !gepauzeerdMetKnop;
   if (gepauzeerdMetKnop) pauzeer();
   else hervat();
-  pauzeKnop.setAttribute("aria-pressed", String(gepauzeerdMetKnop));
-  pauzeKnop.setAttribute("aria-label", gepauzeerdMetKnop ? "Verder afspelen" : "Pauzeren");
+  pauzeKnop.setAttribute('aria-pressed', String(gepauzeerdMetKnop));
+  pauzeKnop.setAttribute('aria-label', gepauzeerdMetKnop ? 'Verder afspelen' : 'Pauzeren');
 });
 
 // ===== Tikken en ingedrukt houden =====
 function isBediening(target) {
   // Knoppen (mute, pauze, antwoorden) zitten buiten de tikzones
-  return target.closest("button, a, input, select, textarea, label");
+  return target.closest('button, a, input, select, textarea, label');
 }
 
-stage.addEventListener("pointerdown", (e) => {
+stage.addEventListener('pointerdown', (e) => {
   if (e.button !== 0 || isBediening(e.target)) return;
   indrukStart = performance.now();
   pauzeer();
 });
 
-stage.addEventListener("pointerup", (e) => {
+stage.addEventListener('pointerup', (e) => {
   if (indrukStart === null) return;
   const duur = performance.now() - indrukStart;
   indrukStart = null;
@@ -150,34 +162,159 @@ function annuleerIndruk() {
   hervat();
 }
 
-stage.addEventListener("pointerleave", annuleerIndruk);
-stage.addEventListener("pointercancel", annuleerIndruk);
-stage.addEventListener("contextmenu", (e) => e.preventDefault());
+stage.addEventListener('pointerleave', annuleerIndruk);
+stage.addEventListener('pointercancel', annuleerIndruk);
+stage.addEventListener('contextmenu', (e) => e.preventDefault());
 
 // ===== Stap 1: pijltjestoetsen =====
-document.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowRight" && magVerder()) volgende();
-  if (e.key === "ArrowLeft") vorige();
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' && magVerder()) volgende();
+  if (e.key === 'ArrowLeft') vorige();
 });
 
 // ===== Schermen =====
 // Knoppen met data-verder (Get started, Continue): beantwoorden het scherm en gaan verder
 // Stap 4: start de muziek bij de eerste klik op "Get started"
-document.querySelectorAll("[data-verder]").forEach((knop) => {
-  knop.addEventListener("click", () => {
+document.querySelectorAll('[data-verder]').forEach((knop) => {
+  knop.addEventListener('click', () => {
+    startMuziek();
     beantwoord.add(huidigScherm);
     volgende();
   });
 });
 
+// ===== Stap 4: muziek en dempen =====
+let gedempt = false;
+let muziekGestart = false;
+
+if (muziek) {
+  muziek.volume = MUZIEK_VOLUME;
+}
+
+// Browsers spelen pas geluid af na een klik: daarom start de muziek bij "Get started"
+function startMuziek() {
+  if (!muziek || muziekGestart) return;
+  muziekGestart = true;
+  muziek.muted = gedempt;
+  if (stage.classList.contains('is-gepauzeerd')) {
+    muziekLiep = true; // gepauzeerd: start pas bij hervatten
+    return;
+  }
+  muziek.play().catch(() => {
+    muziekGestart = false; // afspelen geweigerd: bij de volgende klik opnieuw proberen
+  });
+}
+
+const geluidKnop = document.querySelector('.geluid-knop');
+geluidKnop.addEventListener('click', () => {
+  gedempt = !gedempt;
+  if (muziek) muziek.muted = gedempt; // muziek loopt door, alleen stil
+  geluidKnop.setAttribute('aria-pressed', String(gedempt));
+});
+
+// ===== Geluidseffecten (Web Audio) =====
+// Eén AudioContext voor de hele pagina, pas aangemaakt bij de eerste klik
+// (browsers laten geluid pas toe na een klik). Elke toon krijgt een nieuwe oscillator.
+let audioCtx = null;
+
+function geefAudioCtx() {
+  if (!audioCtx) audioCtx = new AudioContext();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function speelTonen(tonen) {
+  if (gedempt) return; // dempknop staat aan
+  const ctx = geefAudioCtx();
+  const nu = ctx.currentTime;
+
+  tonen.forEach(({ freq, naar, start, duur }) => {
+    const osc = ctx.createOscillator();
+    const volume = ctx.createGain();
+    const begin = nu + start;
+    const einde = begin + duur;
+
+    osc.type = GELUID_GOLF;
+    osc.frequency.setValueAtTime(freq, begin);
+    if (naar) osc.frequency.exponentialRampToValueAtTime(naar, einde); // dalende toon
+
+    // Envelope vanaf 0.0001 (niet 0) zodat er geen klik hoorbaar is
+    volume.gain.setValueAtTime(0.0001, begin);
+    volume.gain.exponentialRampToValueAtTime(GELUID_VOLUME, begin + 0.01);
+    volume.gain.exponentialRampToValueAtTime(0.0001, einde);
+
+    osc.connect(volume).connect(ctx.destination);
+    osc.start(begin);
+    osc.stop(einde + 0.02);
+  });
+}
+
+// ===== Quiz =====
+// Na een keuze: juist antwoord blauw, fout antwoord grijs (zonder het juiste te verklappen).
+// Het scherm gaat verder zodra de feedback-animatie van het gekozen antwoord klaar is
+// (een CSS-animatie, dus ze pauzeert mee met ingedrukt houden of de pauzeknop).
+document.querySelectorAll('.quiz').forEach((quiz) => {
+  const knoppen = [...quiz.querySelectorAll('.quiz__antwoord')];
+  const juist = quiz.querySelector('.quiz__antwoord[data-juist]');
+  const feedback = quiz.querySelector('.quiz__feedback');
+  let wachtOpFeedback = false;
+
+  knoppen.forEach((knop) => {
+    knop.addEventListener('click', () => {
+      if (quiz.classList.contains('is-beantwoord')) return; // maar één keer antwoorden
+      quiz.classList.add('is-beantwoord');
+      // Fout: het juiste antwoord niet tonen, dat is voor het volgende scherm
+      knop.classList.add(knop === juist ? 'is-juist' : 'is-fout');
+      speelTonen(knop === juist ? GELUID_JUIST : GELUID_FOUT); // tegelijk met de feedback-animatie
+      knoppen.forEach((k) => k.setAttribute('aria-pressed', String(k === knop)));
+      feedback.textContent = knop === juist ? "That's right!" : `Not quite!`;
+      beantwoord.add(schermen.indexOf(quiz));
+      wachtOpFeedback = true;
+    });
+  });
+
+  // Verder zodra de feedback-animatie van het gekozen antwoord klaar is
+  quiz.addEventListener('animationend', (e) => {
+    if (!['quiz-juist', 'quiz-fout', 'quiz-stil'].includes(e.animationName)) return;
+    if (!wachtOpFeedback || schermen[huidigScherm] !== quiz) return;
+    wachtOpFeedback = false;
+    volgende();
+  });
+});
+
+// ===== Einde: SHARE-knop =====
+// Deelt de recap via het deelmenu van het toestel; anders wordt de link gekopieerd.
+const deelKnop = document.querySelector('.einde__deel');
+if (deelKnop) {
+  const labels = deelKnop.querySelectorAll('.knop__label');
+  const zetLabel = (tekst) => labels.forEach((label) => (label.textContent = tekst));
+
+  deelKnop.addEventListener('click', async () => {
+    const gegevens = { title: 'My 2026 Recap', text: 'Check out my 2026 recap!', url: location.href };
+    try {
+      if (navigator.share) {
+        await navigator.share(gegevens);
+      } else {
+        await navigator.clipboard.writeText(location.href);
+        zetLabel('LINK COPIED');
+        setTimeout(() => zetLabel('SHARE'), 2000);
+      }
+    } catch (fout) {
+      // Delen geannuleerd: niets doen
+    }
+  });
+}
+
 // ===== Tellers (count-up) =====
 // Gebruikt de tijd van het actieve balkje als klok: pauzeert dus mee
 // en begint opnieuw vanaf 0 als je terugkomt op het scherm.
-const minderBeweging = matchMedia("(prefers-reduced-motion: reduce)");
+const minderBeweging = matchMedia('(prefers-reduced-motion: reduce)');
 
 function formatGetal(n) {
   // 3275875 -> "3. 275. 875" (zoals in Figma)
-  return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ". ");
+  return Math.round(n)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, '. ');
 }
 
 function verstrekenTijd() {
@@ -188,11 +325,11 @@ function verstrekenTijd() {
 // Teller die items telt (bv. landen): telt hoeveel items hun --t al voorbij zijn.
 // Gebruikt dezelfde klok (het balkje), dus pauzeert mee en begint opnieuw bij 0.
 function updateItemTellers(t) {
-  schermen[huidigScherm].querySelectorAll("[data-tel-items]").forEach((el) => {
+  schermen[huidigScherm].querySelectorAll('[data-tel-items]').forEach((el) => {
     const items = schermen[huidigScherm].querySelectorAll(el.dataset.telItems);
     let aantal = 0;
     items.forEach((item) => {
-      const start = parseFloat(item.style.getPropertyValue("--t")) * 1000 || 0;
+      const start = parseFloat(item.style.getPropertyValue('--t')) * 1000 || 0;
       if (minderBeweging.matches || t >= start) aantal++;
     });
     if (el.textContent !== String(aantal)) el.textContent = aantal;
@@ -201,7 +338,7 @@ function updateItemTellers(t) {
 
 function updateTellers() {
   updateItemTellers(verstrekenTijd());
-  const tellers = schermen[huidigScherm].querySelectorAll("[data-teller]");
+  const tellers = schermen[huidigScherm].querySelectorAll('[data-teller]');
   if (tellers.length) {
     const t = verstrekenTijd();
     tellers.forEach((el) => {

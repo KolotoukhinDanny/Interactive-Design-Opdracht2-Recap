@@ -1,0 +1,100 @@
+@use "../variables" as *;
+
+// Deel 8: Empire State Buildings (Figma: Instagram story - 14)
+//   0,3 s: middelste gebouw springt op; 1,4 s: de buren; 1,7 s: de buitenste
+//   vanaf 2,6 s: de rij schuift eindeloos naar links, 9 px (één LED-kolom) per 0,1 s
+// Alle gebouwen zijn hetzelfde, dus na één gebouwbreedte (297 px) begint de lus opnieuw.
+$gebouwen-blauw: #0134ff;
+$gebouw-afstand: 297; // 33 LED-kolommen
+$stap-tijd: 0.1s;
+
+.gebouwen {
+  display: block;
+  text-align: center;
+}
+
+.gebouwen__titel {
+  position: absolute;
+  top: cq(305.59 + $kop-verschuiving);
+  left: 50%;
+  width: cq(861);
+  translate: -50% 0;
+  font-family: $font-tekst;
+  font-size: cq(96);
+  line-height: 1;
+  --vertraging: 0.1s;
+}
+
+.gebouwen__skyline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gebouwen__gebouw--pop {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gebouwen__aantal {
+  position: absolute;
+  top: cq(1297.3);
+  left: cq(538);
+  translate: -50% 0;
+  font-family: $font-titel;
+  font-size: cq(128);
+  line-height: normal;
+  color: $gebouwen-blauw;
+  white-space: nowrap;
+  --vertraging: 2.2s;
+}
+
+// ----- Animaties -----
+.screen.is-actief {
+  .gebouwen__gebouw--pop {
+    animation: gebouwen-pop 0.5s cubic-bezier(0.45, 1.45, 0.8, 1) var(--t) forwards;
+  }
+
+  .gebouwen__rij {
+    animation: gebouwen-schuif #{33 * $stap-tijd} steps(33, end) 2.6s infinite;
+  }
+}
+
+@keyframes gebouwen-pop {
+  from {
+    opacity: 1;
+    transform: translateY(230px) scale(0.15);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gebouwen-schuif {
+  to {
+    transform: translateX(-#{$gebouw-afstand}px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-actief {
+    .gebouwen__gebouw--pop {
+      animation: gebouwen-fade 0.3s ease var(--t) both;
+    }
+    .gebouwen__rij {
+      animation: none;
+    }
+  }
+}
+
+@keyframes gebouwen-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

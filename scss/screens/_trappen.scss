@@ -1,0 +1,116 @@
+@use "../variables" as *;
+@use "trappen-keyframes";
+
+// Deel 6: trappen (Figma: Instagram story - 13)
+//   0,2 - 3,1 s: 4 trappen tekenen zich trede per trede (elke 0,125 s een trede)
+//   vanaf 1,75 s: de trap schuift naar beneden in stapjes van één LED-rij -> je "klimt"
+//   ~4,7 s: "607 floors" schuift bovenaan in beeld
+// De hele trap staat 36 px (4 LED-rijen) lager dan in Figma, voor de verschoven kop.
+$trappen-duur: 7s; // gelijk aan data-duur in de HTML (de keyframes rekenen daarmee)
+$trappen-blauw: #0034ff;
+
+.trappen {
+  display: block;
+  text-align: center;
+}
+
+.trappen__titel {
+  position: absolute;
+  top: cq(287.56 + $kop-verschuiving);
+  left: 50%;
+  translate: -50% 0;
+  font-family: $font-tekst;
+  font-size: cq(96);
+  line-height: 1;
+  white-space: nowrap;
+  --vertraging: 0.1s;
+}
+
+// Venster (Figma: "Stairs", 400 px van boven, + 36 px)
+.trappen__venster {
+  position: absolute;
+  top: cq(436);
+  left: 0;
+  width: cq(1080);
+  height: cq(1920 - 436);
+  overflow: hidden;
+}
+
+// Inhoud: zelfde coördinaten als het Figma-frame (y 0 = 36 px in het scherm)
+.trappen__inhoud {
+  position: absolute;
+  top: cq(36 - 436);
+  left: 0;
+  width: cq(1080);
+  height: cq(1920);
+}
+
+.trappen__trap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.trappen__tree {
+  opacity: 0;
+}
+
+.trappen__getal,
+.trappen__eenheid {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+.trappen__getal {
+  top: cq(-999);
+  font-family: $font-titel;
+  font-size: cq(128);
+  line-height: normal;
+  color: $trappen-blauw;
+}
+
+.trappen__eenheid {
+  top: cq(-839);
+  font-family: $font-tekst;
+  font-size: cq(96);
+  line-height: 1;
+}
+
+// ----- Animaties -----
+.screen.is-actief {
+  .trappen__tree {
+    animation: trappen-aan 0.05s linear var(--t) both;
+  }
+
+  .trappen__inhoud {
+    animation: trappen-klim $trappen-duur step-end both;
+  }
+}
+
+@keyframes trappen-aan {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Minder beweging: meteen de eindstand (hele trap + "607 floors")
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-actief {
+    .trappen__tree {
+      animation: none;
+      opacity: 1;
+    }
+
+    .trappen__inhoud {
+      animation: none;
+      translate: 0 cq(1899);
+    }
+  }
+}

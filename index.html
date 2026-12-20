@@ -28,6 +28,19 @@
         </svg>
       </button>
 
+      <!-- Stap 4: geluid dempen (muziek + quizgeluiden), naast de pauzeknop -->
+      <button class="geluid-knop" type="button" aria-pressed="false" aria-label="Geluid dempen">
+        <svg class="geluid-knop__aan" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" />
+        </svg>
+        <svg class="geluid-knop__uit" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9v6h4l5 5V4L7 9H3zm18.4.4-1.4-1.4-2.6 2.6-2.6-2.6-1.4 1.4 2.6 2.6-2.6 2.6 1.4 1.4 2.6-2.6 2.6 2.6 1.4-1.4-2.6-2.6 2.6-2.6z" />
+        </svg>
+      </button>
+
+      <!-- Stap 4: achtergrondmuziek (start bij de klik op "Get started") -->
+      <audio class="muziek" src="music.mp3" loop preload="auto"></audio>
+
       <!-- Schermen: data-duur in ms. Voeg data-interactief toe aan schermen die op een antwoord wachten. -->
       <div class="screens">
         <!-- Intro (Figma: Instagram story - 2) -->
@@ -179,38 +192,151 @@
           <p class="wereld__aantal fade-omhoog" aria-hidden="true"><span class="wereld__teller" data-tel-items=".wereld__land">0</span></p>
           <p class="wereld__tekst fade-omhoog">countries. Quite the world tour.</p>
         </section>
-        <section class="screen" data-duur="6000" aria-label="Scherm 6">
-          <p class="screen__placeholder">Scherm 6</p>
+        <!-- Deel 6: trappen (Figma: Instagram story - 13) -->
+        <section class="screen led trappen" data-duur="7000" aria-label="You went up 607 floors">
+          <header class="story-kop">
+            <img class="story-kop__logo" src="images/logo.svg" alt="" width="94" height="122" />
+          </header>
+          <p class="trappen__titel fade-omhoog">You went up</p>
+          <!-- Venster op de trap: de inhoud klimt naar beneden zodat het lijkt alsof je naar boven gaat -->
+          <div class="trappen__venster" aria-hidden="true">
+            <div class="trappen__inhoud">
+              <svg class="trappen__trap" viewBox="0 0 1080 1920" aria-hidden="true" focusable="false"><defs><pattern id="trappen-dots" width="9" height="9" patternUnits="userSpaceOnUse" x="0" y="1.5"><circle cx="4.5" cy="4.5" r="3.5" fill="#fff"/></pattern><filter id="trappen-gloed" x="-20%" y="-20%" width="140%" height="140%"><feFlood flood-color="#0034ff" flood-opacity="0.7"/><feComposite operator="in" in2="SourceAlpha"/><feGaussianBlur stdDeviation="5"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g fill="url(#trappen-dots)" filter="url(#trappen-gloed)"><g class="trappen__tree" style="--t:0.2s"><rect x="0" y="1333.5" width="225" height="9"/><rect x="0" y="1342.5" width="225" height="9"/></g><g class="trappen__tree" style="--t:0.325s"><rect x="216" y="1225.5" width="225" height="9"/><rect x="216" y="1234.5" width="225" height="9"/><rect x="216" y="1243.5" width="18" height="9"/><rect x="216" y="1252.5" width="18" height="9"/><rect x="216" y="1261.5" width="18" height="9"/><rect x="216" y="1270.5" width="18" height="9"/><rect x="216" y="1279.5" width="18" height="9"/><rect x="216" y="1288.5" width="18" height="9"/><rect x="216" y="1297.5" width="18" height="9"/><rect x="216" y="1306.5" width="18" height="9"/><rect x="216" y="1315.5" width="18" height="9"/><rect x="216" y="1324.5" width="18" height="9"/><rect x="216" y="1333.5" width="18" height="9"/></g><g class="trappen__tree" style="--t:0.45s"><rect x="432" y="1108.5" width="234" height="9"/><rect x="432" y="1117.5" width="234" height="9"/><rect x="432" y="1126.5" width="18" height="9"/><rect x="432" y="1135.5" width="18" height="9"/><rect x="432" y="1144.5" width="18" height="9"/><rect x="432" y="1153.5" width="18" height="9"/><rect x="432" y="1162.5" width="18" height="9"/><rect x="432" y="1171.5" width="18" height="9"/><rect x="432" y="1180.5" width="18" height="9"/><rect x="432" y="1189.5" width="18" height="9"/><rect x="432" y="1198.5" width="18" height="9"/><rect x="432" y="1207.5" width="18" height="9"/><rect x="432" y="1216.5" width="18" height="9"/><rect x="432" y="1225.5" width="18" height="9"/></g><g class="trappen__tree" style="--t:0.575s"><rect x="657" y="1000.5" width="225" height="9"/><rect x="657" y="1009.5" width="225" height="9"/><rect x="657" y="1018.5" width="18" height="9"/><rect x="657" y="1027.5" width="18" height="9"/><rect x="657" y="1036.5" width="18" height="9"/><rect x="657" y="1045.5" width="18" height="9"/><rect x="657" y="1054.5" width="18" height="9"/><rect x="657" y="1063.5" width="18" height="9"/><rect x="657" y="1072.5" width="18" height="9"/><rect x="657" y="1081.5" width="18" height="9"/><rect x="657" y="1090.5" width="18" height="9"/><rect x="657" y="1099.5" width="18" height="9"/><rect x="657" y="1108.5" width="18" height="9"/></g><g class="trappen__tree" style="--t:0.7s"><rect x="873" y="892.5" width="207" height="9"/><rect x="873" y="901.5" width="207" height="9"/><rect x="873" y="910.5" width="18" height="9"/><rect x="873" y="919.5" width="18" height="9"/><rect x="873" y="928.5" width="18" height="9"/><rect x="873" y="937.5" width="18" height="9"/><rect x="873" y="946.5" width="18" height="9"/><rect x="873" y="955.5" width="18" height="9"/><rect x="873" y="964.5" width="18" height="9"/><rect x="873" y="973.5" width="18" height="9"/><rect x="873" y="982.5" width="18" height="9"/><rect x="873" y="991.5" width="18" height="9"/><rect x="873" y="1000.5" width="18" height="9"/></g><g class="trappen__tree" style="--t:1.0s"><rect x="855" y="802.5" width="225" height="9"/><rect x="855" y="811.5" width="225" height="9"/></g><g class="trappen__tree" style="--t:1.125s"><rect x="639" y="694.5" width="234" height="9"/><rect x="639" y="703.5" width="234" height="9"/><rect x="855" y="712.5" width="18" height="9"/><rect x="855" y="721.5" width="18" height="9"/><rect x="855" y="730.5" width="18" height="9"/><rect x="855" y="739.5" width="18" height="9"/><rect x="855" y="748.5" width="18" height="9"/><rect x="855" y="757.5" width="18" height="9"/><rect x="855" y="766.5" width="18" height="9"/><rect x="855" y="775.5" width="18" height="9"/><rect x="855" y="784.5" width="18" height="9"/><rect x="855" y="793.5" width="18" height="9"/><rect x="855" y="802.5" width="18" height="9"/></g><g class="trappen__tree" style="--t:1.25s"><rect x="414" y="577.5" width="243" height="9"/><rect x="414" y="586.5" width="243" height="9"/><rect x="639" y="595.5" width="18" height="9"/><rect x="639" y="604.5" width="18" height="9"/><rect x="639" y="613.5" width="18" height="9"/><rect x="639" y="622.5" width="18" height="9"/><rect x="639" y="631.5" width="18" height="9"/><rect x="639" y="640.5" width="18" height="9"/><rect x="639" y="649.5" width="18" height="9"/><rect x="639" y="658.5" width="18" height="9"/><rect x="639" y="667.5" width="18" height="9"/><rect x="639" y="676.5" width="18" height="9"/><rect x="639" y="685.5" width="18" height="9"/><rect x="639" y="694.5" width="18" height="9"/></g><g class="trappen__tree" style="--t:1.375s"><rect x="198" y="469.5" width="234" height="9"/><rect x="198" y="478.5" width="234" height="9"/><rect x="414" y="487.5" width="18" height="9"/><rect x="414" y="496.5" width="18" height="9"/><rect x="414" y="505.5" width="18" height="9"/><rect x="414" y="514.5" width="18" height="9"/><rect x="414" y="523.5" width="18" height="9"/><rect x="414" y="532.5" width="18" height="9"/><rect x="414" y="541.5" width="18" height="9"/><rect x="414" y="550.5" width="18" height="9"/><rect x="414" y="559.5" width="18" height="9"/><rect x="414" y="568.5" width="18" height="9"/><rect x="414" y="577.5" width="18" height="9"/></g><g class="trappen__tree" style="--t:1.5s"><rect x="0" y="361.5" width="216" height="9"/><rect x="0" y="370.5" width="216" height="9"/><rect x="198" y="379.5" width="18" height="9"/><rect x="198" y="388.5" width="18" height="9"/><rect x="198" y="397.5" width="18" height="9"/><rect x="198" y="406.5" width="18" height="9"/><rect x="198" y="415.5" width="18" height="9"/><rect x="198" y="424.5" width="18" height="9"/><rect x="198" y="433.5" width="18" height="9"/><rect x="198" y="442.5" width="18" height="9"/><rect x="198" y="451.5" width="18" height="9"/><rect x="198" y="460.5" width="18" height="9"/><rect x="198" y="469.5" width="18" height="9"/></g><g class="trappen__tree" style="--t:1.8s"><rect x="0" y="271.5" width="225" height="9"/><rect x="0" y="280.5" width="225" height="9"/></g><g class="trappen__tree" style="--t:1.925s"><rect x="216" y="163.5" width="225" height="9"/><rect x="216" y="172.5" width="225" height="9"/><rect x="216" y="181.5" width="18" height="9"/><rect x="216" y="190.5" width="18" height="9"/><rect x="216" y="199.5" width="18" height="9"/><rect x="216" y="208.5" width="18" height="9"/><rect x="216" y="217.5" width="18" height="9"/><rect x="216" y="226.5" width="18" height="9"/><rect x="216" y="235.5" width="18" height="9"/><rect x="216" y="244.5" width="18" height="9"/><rect x="216" y="253.5" width="18" height="9"/><rect x="216" y="262.5" width="18" height="9"/><rect x="216" y="271.5" width="18" height="9"/></g><g class="trappen__tree" style="--t:2.05s"><rect x="432" y="46.5" width="234" height="9"/><rect x="432" y="55.5" width="234" height="9"/><rect x="432" y="64.5" width="18" height="9"/><rect x="432" y="73.5" width="18" height="9"/><rect x="432" y="82.5" width="18" height="9"/><rect x="432" y="91.5" width="18" height="9"/><rect x="432" y="100.5" width="18" height="9"/><rect x="432" y="109.5" width="18" height="9"/><rect x="432" y="118.5" width="18" height="9"/><rect x="432" y="127.5" width="18" height="9"/><rect x="432" y="136.5" width="18" height="9"/><rect x="432" y="145.5" width="18" height="9"/><rect x="432" y="154.5" width="18" height="9"/><rect x="432" y="163.5" width="18" height="9"/></g><g class="trappen__tree" style="--t:2.175s"><rect x="657" y="-61.5" width="225" height="9"/><rect x="657" y="-52.5" width="225" height="9"/><rect x="657" y="-43.5" width="18" height="9"/><rect x="657" y="-34.5" width="18" height="9"/><rect x="657" y="-25.5" width="18" height="9"/><rect x="657" y="-16.5" width="18" height="9"/><rect x="657" y="-7.5" width="18" height="9"/><rect x="657" y="1.5" width="18" height="9"/><rect x="657" y="10.5" width="18" height="9"/><rect x="657" y="19.5" width="18" height="9"/><rect x="657" y="28.5" width="18" height="9"/><rect x="657" y="37.5" width="18" height="9"/><rect x="657" y="46.5" width="18" height="9"/></g><g class="trappen__tree" style="--t:2.3s"><rect x="873" y="-169.5" width="207" height="9"/><rect x="873" y="-160.5" width="207" height="9"/><rect x="873" y="-151.5" width="18" height="9"/><rect x="873" y="-142.5" width="18" height="9"/><rect x="873" y="-133.5" width="18" height="9"/><rect x="873" y="-124.5" width="18" height="9"/><rect x="873" y="-115.5" width="18" height="9"/><rect x="873" y="-106.5" width="18" height="9"/><rect x="873" y="-97.5" width="18" height="9"/><rect x="873" y="-88.5" width="18" height="9"/><rect x="873" y="-79.5" width="18" height="9"/><rect x="873" y="-70.5" width="18" height="9"/><rect x="873" y="-61.5" width="18" height="9"/></g><g class="trappen__tree" style="--t:2.6s"><rect x="855" y="-259.5" width="225" height="9"/><rect x="855" y="-250.5" width="225" height="9"/></g><g class="trappen__tree" style="--t:2.725s"><rect x="639" y="-367.5" width="234" height="9"/><rect x="639" y="-358.5" width="234" height="9"/><rect x="855" y="-349.5" width="18" height="9"/><rect x="855" y="-340.5" width="18" height="9"/><rect x="855" y="-331.5" width="18" height="9"/><rect x="855" y="-322.5" width="18" height="9"/><rect x="855" y="-313.5" width="18" height="9"/><rect x="855" y="-304.5" width="18" height="9"/><rect x="855" y="-295.5" width="18" height="9"/><rect x="855" y="-286.5" width="18" height="9"/><rect x="855" y="-277.5" width="18" height="9"/><rect x="855" y="-268.5" width="18" height="9"/><rect x="855" y="-259.5" width="18" height="9"/></g><g class="trappen__tree" style="--t:2.85s"><rect x="414" y="-484.5" width="243" height="9"/><rect x="414" y="-475.5" width="243" height="9"/><rect x="639" y="-466.5" width="18" height="9"/><rect x="639" y="-457.5" width="18" height="9"/><rect x="639" y="-448.5" width="18" height="9"/><rect x="639" y="-439.5" width="18" height="9"/><rect x="639" y="-430.5" width="18" height="9"/><rect x="639" y="-421.5" width="18" height="9"/><rect x="639" y="-412.5" width="18" height="9"/><rect x="639" y="-403.5" width="18" height="9"/><rect x="639" y="-394.5" width="18" height="9"/><rect x="639" y="-385.5" width="18" height="9"/><rect x="639" y="-376.5" width="18" height="9"/><rect x="639" y="-367.5" width="18" height="9"/></g><g class="trappen__tree" style="--t:2.975s"><rect x="198" y="-592.5" width="234" height="9"/><rect x="198" y="-583.5" width="234" height="9"/><rect x="414" y="-574.5" width="18" height="9"/><rect x="414" y="-565.5" width="18" height="9"/><rect x="414" y="-556.5" width="18" height="9"/><rect x="414" y="-547.5" width="18" height="9"/><rect x="414" y="-538.5" width="18" height="9"/><rect x="414" y="-529.5" width="18" height="9"/><rect x="414" y="-520.5" width="18" height="9"/><rect x="414" y="-511.5" width="18" height="9"/><rect x="414" y="-502.5" width="18" height="9"/><rect x="414" y="-493.5" width="18" height="9"/><rect x="414" y="-484.5" width="18" height="9"/></g><g class="trappen__tree" style="--t:3.1s"><rect x="0" y="-700.5" width="216" height="9"/><rect x="0" y="-691.5" width="216" height="9"/><rect x="198" y="-682.5" width="18" height="9"/><rect x="198" y="-673.5" width="18" height="9"/><rect x="198" y="-664.5" width="18" height="9"/><rect x="198" y="-655.5" width="18" height="9"/><rect x="198" y="-646.5" width="18" height="9"/><rect x="198" y="-637.5" width="18" height="9"/><rect x="198" y="-628.5" width="18" height="9"/><rect x="198" y="-619.5" width="18" height="9"/><rect x="198" y="-610.5" width="18" height="9"/><rect x="198" y="-601.5" width="18" height="9"/><rect x="198" y="-592.5" width="18" height="9"/></g></g></svg>
+              <p class="trappen__getal">607</p>
+              <p class="trappen__eenheid">floors</p>
+            </div>
+          </div>
         </section>
-        <section class="screen" data-duur="6000" aria-label="Scherm 7">
-          <p class="screen__placeholder">Scherm 7</p>
+        <!-- Deel 7: quiz (Figma: Instagram story - 20) -->
+        <section class="screen led quiz" data-duur="8000" data-interactief aria-label="Quiz">
+          <header class="story-kop">
+            <img class="story-kop__logo" src="images/logo.svg" alt="" width="94" height="122" />
+          </header>
+          <p class="quiz__vraag fade-omhoog" id="quiz-vraag">How many times would you think that would get you through the Empire State Building?</p>
+          <div class="quiz__antwoorden" role="group" aria-labelledby="quiz-vraag">
+            <button class="knop quiz__antwoord" type="button">
+              <span class="knop__label">1 time</span>
+              <span class="knop__label knop__label--hover" aria-hidden="true">1 time</span>
+            </button>
+            <button class="knop quiz__antwoord" type="button">
+              <span class="knop__label">2 times</span>
+              <span class="knop__label knop__label--hover" aria-hidden="true">2 times</span>
+            </button>
+            <button class="knop quiz__antwoord" type="button" data-juist>
+              <span class="knop__label">5 times</span>
+              <span class="knop__label knop__label--hover" aria-hidden="true">5 times</span>
+            </button>
+          </div>
+          <p class="quiz__feedback" aria-live="polite"></p>
         </section>
-        <section class="screen" data-duur="6000" aria-label="Scherm 8">
-          <p class="screen__placeholder">Scherm 8</p>
+        <!-- Deel 8: Empire State Buildings (Figma: Instagram story - 14) -->
+        <section class="screen led gebouwen" data-duur="10000" aria-label="That's like getting up and down the Empire State Building 5 times">
+          <header class="story-kop">
+            <img class="story-kop__logo" src="images/logo.svg" alt="" width="94" height="122" />
+          </header>
+          <p class="gebouwen__titel fade-omhoog">That&rsquo;s like getting up and down the Empire State Building</p>
+          <svg class="gebouwen__skyline" viewBox="0 0 1080 1920" aria-hidden="true" focusable="false"><defs><pattern id="gebouwen-dots-wit" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="3.5" fill="#edefff"/></pattern><pattern id="gebouwen-dots-blauw" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="3.5" fill="#0134ff"/></pattern><filter id="gebouwen-gloed-wit" x="-20%" y="-10%" width="140%" height="120%"><feFlood flood-color="#0134ff" flood-opacity="0.5"/><feComposite operator="in" in2="SourceAlpha"/><feGaussianBlur stdDeviation="5"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="gebouwen-gloed-blauw" x="-20%" y="-10%" width="140%" height="120%"><feFlood flood-color="#0134ff" flood-opacity="0.9"/><feComposite operator="in" in2="SourceAlpha"/><feGaussianBlur stdDeviation="5"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><g id="gebouwen-esb"><g fill="url(#gebouwen-dots-wit)" filter="url(#gebouwen-gloed-wit)"><rect x="108" y="0" width="9" height="9"/><rect x="108" y="9" width="9" height="9"/><rect x="108" y="18" width="9" height="9"/><rect x="108" y="27" width="9" height="9"/><rect x="108" y="36" width="9" height="9"/><rect x="108" y="45" width="9" height="9"/><rect x="108" y="54" width="9" height="9"/><rect x="108" y="63" width="9" height="9"/><rect x="99" y="72" width="27" height="9"/><rect x="99" y="81" width="27" height="9"/><rect x="99" y="90" width="27" height="9"/><rect x="90" y="99" width="45" height="9"/><rect x="90" y="108" width="45" height="9"/><rect x="90" y="117" width="45" height="9"/><rect x="81" y="126" width="63" height="9"/><rect x="81" y="135" width="18" height="9"/><rect x="108" y="135" width="9" height="9"/><rect x="126" y="135" width="18" height="9"/><rect x="81" y="144" width="18" height="9"/><rect x="108" y="144" width="9" height="9"/><rect x="126" y="144" width="18" height="9"/><rect x="81" y="153" width="63" height="9"/><rect x="72" y="162" width="81" height="9"/><rect x="72" y="171" width="18" height="9"/><rect x="99" y="171" width="9" height="9"/><rect x="117" y="171" width="9" height="9"/><rect x="135" y="171" width="18" height="9"/><rect x="72" y="180" width="18" height="9"/><rect x="99" y="180" width="9" height="9"/><rect x="117" y="180" width="9" height="9"/><rect x="135" y="180" width="18" height="9"/><rect x="72" y="189" width="81" height="9"/><rect x="54" y="198" width="117" height="9"/><rect x="54" y="207" width="18" height="9"/><rect x="81" y="207" width="9" height="9"/><rect x="99" y="207" width="9" height="9"/><rect x="117" y="207" width="9" height="9"/><rect x="135" y="207" width="9" height="9"/><rect x="153" y="207" width="18" height="9"/><rect x="54" y="216" width="18" height="9"/><rect x="81" y="216" width="9" height="9"/><rect x="99" y="216" width="9" height="9"/><rect x="117" y="216" width="9" height="9"/><rect x="135" y="216" width="9" height="9"/><rect x="153" y="216" width="18" height="9"/><rect x="54" y="225" width="18" height="9"/><rect x="81" y="225" width="9" height="9"/><rect x="99" y="225" width="9" height="9"/><rect x="117" y="225" width="9" height="9"/><rect x="135" y="225" width="9" height="9"/><rect x="153" y="225" width="18" height="9"/><rect x="54" y="234" width="117" height="9"/><rect x="54" y="243" width="18" height="9"/><rect x="81" y="243" width="9" height="9"/><rect x="99" y="243" width="9" height="9"/><rect x="117" y="243" width="9" height="9"/><rect x="135" y="243" width="9" height="9"/><rect x="153" y="243" width="18" height="9"/><rect x="54" y="252" width="18" height="9"/><rect x="81" y="252" width="9" height="9"/><rect x="99" y="252" width="9" height="9"/><rect x="117" y="252" width="9" height="9"/><rect x="135" y="252" width="9" height="9"/><rect x="153" y="252" width="18" height="9"/><rect x="54" y="261" width="18" height="9"/><rect x="81" y="261" width="9" height="9"/><rect x="99" y="261" width="9" height="9"/><rect x="117" y="261" width="9" height="9"/><rect x="135" y="261" width="9" height="9"/><rect x="153" y="261" width="18" height="9"/><rect x="54" y="270" width="117" height="9"/><rect x="54" y="279" width="18" height="9"/><rect x="81" y="279" width="9" height="9"/><rect x="99" y="279" width="9" height="9"/><rect x="117" y="279" width="9" height="9"/><rect x="135" y="279" width="9" height="9"/><rect x="153" y="279" width="18" height="9"/><rect x="54" y="288" width="18" height="9"/><rect x="81" y="288" width="9" height="9"/><rect x="99" y="288" width="9" height="9"/><rect x="117" y="288" width="9" height="9"/><rect x="135" y="288" width="9" height="9"/><rect x="153" y="288" width="18" height="9"/><rect x="54" y="297" width="18" height="9"/><rect x="81" y="297" width="9" height="9"/><rect x="99" y="297" width="9" height="9"/><rect x="117" y="297" width="9" height="9"/><rect x="135" y="297" width="9" height="9"/><rect x="153" y="297" width="18" height="9"/><rect x="54" y="306" width="117" height="9"/><rect x="54" y="315" width="18" height="9"/><rect x="81" y="315" width="9" height="9"/><rect x="99" y="315" width="9" height="9"/><rect x="117" y="315" width="9" height="9"/><rect x="135" y="315" width="9" height="9"/><rect x="153" y="315" width="18" height="9"/><rect x="54" y="324" width="18" height="9"/><rect x="81" y="324" width="9" height="9"/><rect x="99" y="324" width="9" height="9"/><rect x="117" y="324" width="9" height="9"/><rect x="135" y="324" width="9" height="9"/><rect x="153" y="324" width="18" height="9"/><rect x="54" y="333" width="18" height="9"/><rect x="81" y="333" width="9" height="9"/><rect x="99" y="333" width="9" height="9"/><rect x="117" y="333" width="9" height="9"/><rect x="135" y="333" width="9" height="9"/><rect x="153" y="333" width="18" height="9"/><rect x="54" y="342" width="117" height="9"/><rect x="54" y="351" width="18" height="9"/><rect x="81" y="351" width="9" height="9"/><rect x="99" y="351" width="9" height="9"/><rect x="117" y="351" width="9" height="9"/><rect x="135" y="351" width="9" height="9"/><rect x="153" y="351" width="18" height="9"/><rect x="54" y="360" width="18" height="9"/><rect x="81" y="360" width="9" height="9"/><rect x="99" y="360" width="9" height="9"/><rect x="117" y="360" width="9" height="9"/><rect x="135" y="360" width="9" height="9"/><rect x="153" y="360" width="18" height="9"/><rect x="54" y="369" width="18" height="9"/><rect x="81" y="369" width="9" height="9"/><rect x="99" y="369" width="9" height="9"/><rect x="117" y="369" width="9" height="9"/><rect x="135" y="369" width="9" height="9"/><rect x="153" y="369" width="18" height="9"/><rect x="54" y="378" width="117" height="9"/><rect x="54" y="387" width="18" height="9"/><rect x="81" y="387" width="9" height="9"/><rect x="99" y="387" width="9" height="9"/><rect x="117" y="387" width="9" height="9"/><rect x="135" y="387" width="9" height="9"/><rect x="153" y="387" width="18" height="9"/><rect x="54" y="396" width="18" height="9"/><rect x="81" y="396" width="9" height="9"/><rect x="99" y="396" width="9" height="9"/><rect x="117" y="396" width="9" height="9"/><rect x="135" y="396" width="9" height="9"/><rect x="153" y="396" width="18" height="9"/><rect x="54" y="405" width="18" height="9"/><rect x="81" y="405" width="9" height="9"/><rect x="99" y="405" width="9" height="9"/><rect x="117" y="405" width="9" height="9"/><rect x="135" y="405" width="9" height="9"/><rect x="153" y="405" width="18" height="9"/><rect x="54" y="414" width="117" height="9"/><rect x="54" y="423" width="18" height="9"/><rect x="81" y="423" width="9" height="9"/><rect x="99" y="423" width="9" height="9"/><rect x="117" y="423" width="9" height="9"/><rect x="135" y="423" width="9" height="9"/><rect x="153" y="423" width="18" height="9"/><rect x="54" y="432" width="18" height="9"/><rect x="81" y="432" width="9" height="9"/><rect x="99" y="432" width="9" height="9"/><rect x="117" y="432" width="9" height="9"/><rect x="135" y="432" width="9" height="9"/><rect x="153" y="432" width="18" height="9"/><rect x="54" y="441" width="117" height="9"/><rect x="27" y="450" width="171" height="9"/><rect x="27" y="459" width="18" height="9"/><rect x="54" y="459" width="9" height="9"/><rect x="72" y="459" width="9" height="9"/><rect x="90" y="459" width="9" height="9"/><rect x="108" y="459" width="9" height="9"/><rect x="126" y="459" width="9" height="9"/><rect x="144" y="459" width="9" height="9"/><rect x="162" y="459" width="9" height="9"/><rect x="180" y="459" width="18" height="9"/><rect x="27" y="468" width="18" height="9"/><rect x="54" y="468" width="9" height="9"/><rect x="72" y="468" width="9" height="9"/><rect x="90" y="468" width="9" height="9"/><rect x="108" y="468" width="9" height="9"/><rect x="126" y="468" width="9" height="9"/><rect x="144" y="468" width="9" height="9"/><rect x="162" y="468" width="9" height="9"/><rect x="180" y="468" width="18" height="9"/><rect x="27" y="477" width="18" height="9"/><rect x="54" y="477" width="9" height="9"/><rect x="72" y="477" width="9" height="9"/><rect x="90" y="477" width="9" height="9"/><rect x="108" y="477" width="9" height="9"/><rect x="126" y="477" width="9" height="9"/><rect x="144" y="477" width="9" height="9"/><rect x="162" y="477" width="9" height="9"/><rect x="180" y="477" width="18" height="9"/><rect x="27" y="486" width="171" height="9"/><rect x="27" y="495" width="171" height="9"/><rect x="9" y="504" width="207" height="9"/><rect x="9" y="513" width="18" height="9"/><rect x="36" y="513" width="9" height="9"/><rect x="54" y="513" width="9" height="9"/><rect x="72" y="513" width="9" height="9"/><rect x="90" y="513" width="9" height="9"/><rect x="108" y="513" width="9" height="9"/><rect x="126" y="513" width="9" height="9"/><rect x="144" y="513" width="9" height="9"/><rect x="162" y="513" width="9" height="9"/><rect x="180" y="513" width="9" height="9"/><rect x="198" y="513" width="18" height="9"/><rect x="9" y="522" width="18" height="9"/><rect x="36" y="522" width="9" height="9"/><rect x="54" y="522" width="9" height="9"/><rect x="72" y="522" width="9" height="9"/><rect x="90" y="522" width="9" height="9"/><rect x="108" y="522" width="9" height="9"/><rect x="126" y="522" width="9" height="9"/><rect x="144" y="522" width="9" height="9"/><rect x="162" y="522" width="9" height="9"/><rect x="180" y="522" width="9" height="9"/><rect x="198" y="522" width="18" height="9"/><rect x="9" y="531" width="18" height="9"/><rect x="36" y="531" width="9" height="9"/><rect x="54" y="531" width="9" height="9"/><rect x="72" y="531" width="9" height="9"/><rect x="90" y="531" width="9" height="9"/><rect x="108" y="531" width="9" height="9"/><rect x="126" y="531" width="9" height="9"/><rect x="144" y="531" width="9" height="9"/><rect x="162" y="531" width="9" height="9"/><rect x="180" y="531" width="9" height="9"/><rect x="198" y="531" width="18" height="9"/><rect x="9" y="540" width="207" height="9"/><rect x="0" y="549" width="225" height="9"/></g><g fill="url(#gebouwen-dots-blauw)" filter="url(#gebouwen-gloed-blauw)"><rect x="27" y="513" width="9" height="27"/><rect x="45" y="459" width="9" height="27"/><rect x="45" y="513" width="9" height="27"/><rect x="63" y="459" width="9" height="27"/><rect x="63" y="513" width="9" height="27"/><rect x="72" y="207" width="9" height="27"/><rect x="72" y="243" width="9" height="27"/><rect x="72" y="279" width="9" height="27"/><rect x="72" y="315" width="9" height="27"/><rect x="72" y="351" width="9" height="27"/><rect x="72" y="387" width="9" height="27"/><rect x="72" y="423" width="9" height="18"/><rect x="81" y="459" width="9" height="27"/><rect x="81" y="513" width="9" height="27"/><rect x="90" y="171" width="9" height="18"/><rect x="90" y="207" width="9" height="27"/><rect x="90" y="243" width="9" height="27"/><rect x="90" y="279" width="9" height="27"/><rect x="90" y="315" width="9" height="27"/><rect x="90" y="351" width="9" height="27"/><rect x="90" y="387" width="9" height="27"/><rect x="90" y="423" width="9" height="18"/><rect x="99" y="135" width="9" height="18"/><rect x="99" y="459" width="9" height="27"/><rect x="99" y="513" width="9" height="27"/><rect x="108" y="171" width="9" height="18"/><rect x="108" y="207" width="9" height="27"/><rect x="108" y="243" width="9" height="27"/><rect x="108" y="279" width="9" height="27"/><rect x="108" y="315" width="9" height="27"/><rect x="108" y="351" width="9" height="27"/><rect x="108" y="387" width="9" height="27"/><rect x="108" y="423" width="9" height="18"/><rect x="117" y="135" width="9" height="18"/><rect x="117" y="459" width="9" height="27"/><rect x="117" y="513" width="9" height="27"/><rect x="126" y="171" width="9" height="18"/><rect x="126" y="207" width="9" height="27"/><rect x="126" y="243" width="9" height="27"/><rect x="126" y="279" width="9" height="27"/><rect x="126" y="315" width="9" height="27"/><rect x="126" y="351" width="9" height="27"/><rect x="126" y="387" width="9" height="27"/><rect x="126" y="423" width="9" height="18"/><rect x="135" y="459" width="9" height="27"/><rect x="135" y="513" width="9" height="27"/><rect x="144" y="207" width="9" height="27"/><rect x="144" y="243" width="9" height="27"/><rect x="144" y="279" width="9" height="27"/><rect x="144" y="315" width="9" height="27"/><rect x="144" y="351" width="9" height="27"/><rect x="144" y="387" width="9" height="27"/><rect x="144" y="423" width="9" height="18"/><rect x="153" y="459" width="9" height="27"/><rect x="153" y="513" width="9" height="27"/><rect x="171" y="459" width="9" height="27"/><rect x="171" y="513" width="9" height="27"/><rect x="189" y="513" width="9" height="27"/></g></g></defs><g class="gebouwen__rij"><g class="gebouwen__gebouw gebouwen__gebouw--pop" style="--t:1.7s"><use href="#gebouwen-esb" x="-162" y="667.5"/></g><g class="gebouwen__gebouw gebouwen__gebouw--pop" style="--t:1.4s"><use href="#gebouwen-esb" x="135" y="667.5"/></g><g class="gebouwen__gebouw gebouwen__gebouw--pop" style="--t:0.3s"><use href="#gebouwen-esb" x="432" y="667.5"/></g><g class="gebouwen__gebouw gebouwen__gebouw--pop" style="--t:1.4s"><use href="#gebouwen-esb" x="729" y="667.5"/></g><g class="gebouwen__gebouw gebouwen__gebouw--pop" style="--t:1.7s"><use href="#gebouwen-esb" x="1026" y="667.5"/></g><g class="gebouwen__gebouw"><use href="#gebouwen-esb" x="1323" y="667.5"/></g></g></svg>
+          <p class="gebouwen__aantal fade-omhoog">5<br />TIMES</p>
         </section>
-        <section class="screen" data-duur="6000" aria-label="Scherm 9">
-          <p class="screen__placeholder">Scherm 9</p>
+        <!-- Deel 9: slaapscore (Figma: Instagram story - 16) -->
+        <section class="screen led slaap" data-duur="8000" aria-label="Your average sleep score: 96. Like a baby.">
+          <!-- Draaiende pixelaarde met zon en maan (zelfde scène in de 3 slaapschermen) -->
+          <div class="aarde" style="--start: 0s" aria-hidden="true">
+            <img class="aarde__bol" src="images/aarde.svg" alt="" width="1383" height="1383" />
+            <div class="aarde__baan">
+              <img class="aarde__zon" src="images/zon.svg" alt="" width="177" height="177" />
+              <img class="aarde__maan" src="images/maan.svg" alt="" width="141" height="141" />
+            </div>
+          </div>
+          <header class="story-kop">
+            <img class="story-kop__logo" src="images/logo.svg" alt="" width="94" height="122" />
+          </header>
+          <p class="slaap__titel fade-omhoog">Your average sleep score:</p>
+          <p class="slaap__getal fade-omhoog" aria-hidden="true">
+            <span class="teller" data-teller="96" data-teller-start="1000" data-teller-duur="2200">0</span>
+          </p>
+          <p class="slaap__tekst fade-omhoog">Like a baby.</p>
         </section>
-        <section class="screen" data-duur="6000" aria-label="Scherm 10">
-          <p class="screen__placeholder">Scherm 10</p>
+        <!-- Deel 10: quiz wekker (Figma: Instagram story - 17) -->
+        <section class="screen led quiz quiz--wekker" data-duur="8000" data-interactief aria-label="Quiz">
+          <!-- Draaiende pixelaarde met zon en maan (zelfde scène in de 3 slaapschermen) -->
+          <div class="aarde" style="--start: -8s" aria-hidden="true">
+            <img class="aarde__bol" src="images/aarde.svg" alt="" width="1383" height="1383" />
+            <div class="aarde__baan">
+              <img class="aarde__zon" src="images/zon.svg" alt="" width="177" height="177" />
+              <img class="aarde__maan" src="images/maan.svg" alt="" width="141" height="141" />
+            </div>
+          </div>
+          <header class="story-kop">
+            <img class="story-kop__logo" src="images/logo.svg" alt="" width="94" height="122" />
+          </header>
+          <p class="quiz__vraag fade-omhoog" id="wekker-vraag">What was your best wake-up time?</p>
+          <div class="quiz__antwoorden" role="group" aria-labelledby="wekker-vraag">
+            <button class="knop quiz__antwoord" type="button" data-juist>
+              <span class="knop__label">2 PM</span>
+              <span class="knop__label knop__label--hover" aria-hidden="true">2 PM</span>
+            </button>
+            <button class="knop quiz__antwoord" type="button">
+              <span class="knop__label">8 AM</span>
+              <span class="knop__label knop__label--hover" aria-hidden="true">8 AM</span>
+            </button>
+            <button class="knop quiz__antwoord" type="button">
+              <span class="knop__label">10 AM</span>
+              <span class="knop__label knop__label--hover" aria-hidden="true">10 AM</span>
+            </button>
+          </div>
+          <p class="quiz__feedback" aria-live="polite"></p>
         </section>
-        <section class="screen" data-duur="6000" aria-label="Scherm 11">
-          <p class="screen__placeholder">Scherm 11</p>
+        <!-- Deel 11: wekker (Figma: Instagram story - 21) -->
+        <section class="screen led wekker" data-duur="8000" aria-label="Your most-frequent wake-up time was 2 pm. Not quite the early bird.">
+          <!-- Draaiende pixelaarde met zon en maan (zelfde scène in de 3 slaapschermen) -->
+          <div class="aarde" style="--start: -16s" aria-hidden="true">
+            <img class="aarde__bol" src="images/aarde.svg" alt="" width="1383" height="1383" />
+            <div class="aarde__baan">
+              <img class="aarde__zon" src="images/zon.svg" alt="" width="177" height="177" />
+              <img class="aarde__maan" src="images/maan.svg" alt="" width="141" height="141" />
+            </div>
+          </div>
+          <header class="story-kop">
+            <img class="story-kop__logo" src="images/logo.svg" alt="" width="94" height="122" />
+          </header>
+          <p class="wekker__titel fade-omhoog">Your most-frequent wake-up time was</p>
+          <p class="wekker__tijd fade-omhoog" aria-hidden="true">2 pm</p>
+          <p class="wekker__tekst fade-omhoog">Not quite the early bird.</p>
         </section>
-        <section class="screen" data-duur="6000" aria-label="Scherm 12">
-          <p class="screen__placeholder">Scherm 12</p>
-        </section>
-        <section class="screen" data-duur="6000" aria-label="Scherm 13">
-          <p class="screen__placeholder">Scherm 13</p>
-        </section>
-        <section class="screen" data-duur="6000" aria-label="Scherm 14">
-          <p class="screen__placeholder">Scherm 14</p>
-        </section>
-        <section class="screen" data-duur="6000" aria-label="Scherm 15">
-          <p class="screen__placeholder">Scherm 15</p>
-        </section>
-        <section class="screen" data-duur="6000" aria-label="Scherm 16">
-          <p class="screen__placeholder">Scherm 16</p>
+        <!-- Deel 12: einde (Figma: Instagram story - 18 -> 19) -->
+        <section class="screen led einde" data-duur="9000" aria-label="Your recap">
+          <header class="story-kop">
+            <img class="story-kop__logo" src="images/logo.svg" alt="" width="94" height="122" />
+          </header>
+          <p class="einde__bedankt">Thanks for being with us. Hope you can beat your own stats next year.</p>
+          <h2 class="einde__titel">RECAP</h2>
+          <ol class="einde__lijst">
+            <li class="einde__rij einde__rij--groen" style="--i: 0">
+              <span class="einde__nummer">01</span>
+              <span class="einde__waarde">3, 275, 875 steps</span>
+            </li>
+            <li class="einde__rij einde__rij--roze" style="--i: 1">
+              <span class="einde__nummer">02</span>
+              <span class="einde__waarde">89 BPM</span>
+            </li>
+            <li class="einde__rij einde__rij--paars" style="--i: 2">
+              <span class="einde__nummer">03</span>
+              <span class="einde__waarde">7 countries</span>
+            </li>
+            <li class="einde__rij einde__rij--blauw" style="--i: 3">
+              <span class="einde__nummer">04</span>
+              <span class="einde__waarde">607 stories</span>
+            </li>
+            <li class="einde__rij einde__rij--cyaan" style="--i: 4">
+              <span class="einde__nummer">05</span>
+              <span class="einde__waarde">96 SLEEP SCORE</span>
+            </li>
+          </ol>
+          <button class="knop einde__deel" type="button">
+            <span class="knop__label">SHARE</span>
+            <span class="knop__label knop__label--hover" aria-hidden="true">SHARE</span>
+          </button>
         </section>
       </div>
     </main>

@@ -1,7 +1,9 @@
 @use "variables" as *;
 
 // Stap 5: zichtbare pauzeknop, rechts in de kop op de hoogte van het logo
-.pauze-knop {
+// Stap 4: de dempknop staat er links naast, in dezelfde stijl
+.pauze-knop,
+.geluid-knop {
   position: absolute;
   z-index: 20;
   top: cq(42.12 + $kop-verschuiving + 21); // verticaal gecentreerd op het logo
@@ -47,5 +49,19 @@
 }
 
 .pauze-knop[aria-pressed="true"] .pauze-knop__speel {
+  display: block;
+}
+
+// Dempknop: links naast de pauzeknop
+.geluid-knop {
+  right: cq(60 + 80 + 28);
+}
+
+.geluid-knop__uit,
+.geluid-knop[aria-pressed="true"] .geluid-knop__aan {
+  display: none;
+}
+
+.geluid-knop[aria-pressed="true"] .geluid-knop__uit {
   display: block;
 }

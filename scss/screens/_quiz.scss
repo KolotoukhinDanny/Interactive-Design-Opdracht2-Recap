@@ -1,0 +1,178 @@
+@use "../variables" as *;
+
+// Deel 7: quiz (Figma: Instagram story - 20)
+// Het scherm wacht op een antwoord. Juist: het antwoord kleurt blauw. Fout: het gekozen antwoord
+// wordt grijs en schudt (het juiste antwoord wordt niet getoond, dat doet het volgende scherm).
+// Na de feedback-animatie (1,4 s) gaat het verhaal verder.
+$quiz-blauw: #0034ff;
+
+.quiz {
+  display: block;
+  text-align: center;
+}
+
+.quiz__vraag {
+  position: absolute;
+  top: cq(304.24 + $kop-verschuiving);
+  left: 50%;
+  width: cq(940);
+  translate: -50% 0;
+  font-family: $font-tekst;
+  font-size: cq(96);
+  line-height: 1;
+  --vertraging: 0.1s;
+}
+
+.quiz__antwoord {
+  position: absolute;
+  left: cq(403.5);
+  opacity: 0;
+
+  &:nth-child(1) {
+    top: cq(691.87 + $kop-verschuiving);
+    --vertraging: 0.6s;
+  }
+  &:nth-child(2) {
+    top: cq(815.74 + $kop-verschuiving);
+    --vertraging: 0.75s;
+  }
+  &:nth-child(3) {
+    top: cq(939.61 + $kop-verschuiving);
+    --vertraging: 0.9s;
+  }
+}
+
+.quiz__feedback {
+  position: absolute;
+  top: cq(1160 + $kop-verschuiving);
+  left: 50%;
+  width: cq(940);
+  translate: -50% 0;
+  font-family: $font-tekst;
+  font-size: cq(64);
+  line-height: 1;
+}
+
+// ----- Na het antwoord -----
+.quiz.is-beantwoord {
+  .quiz__antwoord {
+    opacity: 1;
+    cursor: default;
+  }
+
+  // Geen hover-wissel meer: het label blijft staan
+  .knop__label {
+    translate: 0 0;
+  }
+  .knop__label--hover {
+    display: none;
+  }
+}
+
+.quiz__antwoord.is-juist {
+  border-color: $quiz-blauw;
+  background-color: $quiz-blauw;
+  box-shadow: cq(8) cq(8) 0 0 color-mix(in srgb, $quiz-blauw 45%, black);
+}
+
+.quiz__antwoord.is-fout {
+  border-color: $kleur-schaduw;
+  background-color: $kleur-scherm;
+
+  .knop__label {
+    color: $kleur-schaduw;
+  }
+}
+
+// ----- Animaties -----
+.screen.is-actief {
+  .quiz__antwoord {
+    animation: fade-omhoog 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--vertraging, 0s) both;
+  }
+
+  // De feedback-animaties duren 1,4 s; als die klaar zijn gaat de JS verder (pauzeert mee)
+  .quiz__antwoord.is-juist {
+    animation: quiz-juist 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .quiz__antwoord.is-fout {
+    animation: quiz-fout 1.4s ease-in-out both;
+  }
+
+  .quiz__feedback:not(:empty) {
+    animation: fade-omhoog 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes quiz-juist {
+  0% {
+    scale: 1;
+  }
+  25% {
+    scale: 1.12;
+  }
+  45%,
+  100% {
+    scale: 1;
+  }
+}
+
+// Schudden in de eerste ~0,4 s, daarna stil (de rest geeft tijd om de feedback te lezen)
+@keyframes quiz-fout {
+  0%,
+  30%,
+  100% {
+    translate: 0 0;
+  }
+  6%,
+  18% {
+    translate: cq(-12) 0;
+  }
+  12%,
+  24% {
+    translate: cq(12) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-actief {
+    .quiz__antwoord {
+      animation: fade-omhoog 0.3s ease both;
+    }
+    .quiz__antwoord.is-juist,
+    .quiz__antwoord.is-fout {
+      animation: quiz-stil 1.4s linear both;
+    }
+  }
+}
+
+// Doet niets zichtbaars, maar geeft de JS een animationend om verder te gaan
+@keyframes quiz-stil {
+  to {
+    opacity: 1;
+  }
+}
+
+// ----- Quiz wekker (Figma: Instagram story - 17) -----
+.quiz--wekker {
+  .quiz__vraag {
+    top: cq(277.24 + $kop-verschuiving);
+  }
+
+  .quiz__antwoord {
+    &:nth-child(1) {
+      top: cq(515.13 + $kop-verschuiving);
+    }
+    &:nth-child(2) {
+      top: cq(639 + $kop-verschuiving);
+    }
+    &:nth-child(3) {
+      top: cq(762.87 + $kop-verschuiving);
+    }
+  }
+
+  // Boven de zon houden
+  .quiz__feedback {
+    top: cq(930 + $kop-verschuiving);
+  }
+}

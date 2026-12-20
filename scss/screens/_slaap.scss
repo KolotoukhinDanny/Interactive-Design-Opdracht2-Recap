@@ -1,0 +1,74 @@
+@use "../variables" as *;
+
+// Deel 9: slaapscore (Figma: Instagram story - 16)
+// De teller loopt van 0 naar 96: traag beginnen, dan steeds sneller (zoals bij de stappen).
+.slaap,
+.wekker {
+  display: block;
+  text-align: center;
+
+  p {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+
+.slaap__titel {
+  top: cq(277.24 + $kop-verschuiving);
+  width: cq(861);
+  font-family: $font-tekst;
+  font-size: cq(96);
+  line-height: 1;
+  --vertraging: 0.1s;
+}
+
+.slaap__getal {
+  top: cq(620.81);
+  font-family: $font-titel;
+  font-size: cq(128);
+  line-height: normal;
+  color: #0ff;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  --vertraging: 0.5s;
+}
+
+.slaap__tekst {
+  top: cq(858.59);
+  width: cq(861);
+  font-family: $font-tekst;
+  font-size: cq(96);
+  line-height: 1;
+  // Na de teller (1000 ms + 2200 ms)
+  --vertraging: 3.4s;
+}
+
+// Deel 11: wekker (Figma: Instagram story - 21)
+.wekker__titel {
+  top: cq(277.24 + $kop-verschuiving);
+  width: cq(940);
+  font-family: $font-tekst;
+  font-size: cq(96);
+  line-height: 1;
+  --vertraging: 0.1s;
+}
+
+.wekker__tijd {
+  top: cq(613.12);
+  font-family: $font-titel;
+  font-size: cq(128);
+  line-height: normal;
+  color: #0ff;
+  white-space: nowrap;
+  --vertraging: 0.8s;
+}
+
+.wekker__tekst {
+  top: cq(871.37);
+  width: cq(861);
+  font-family: $font-tekst;
+  font-size: cq(96);
+  line-height: 1;
+  --vertraging: 2s;
+}
