@@ -7,7 +7,7 @@
 // op het raster staan, zoals een echt LED-scherm.
 // Klok: het balkje van het actieve scherm (verstrekenTijd), dus pauzeert mee.
 
-// Figma (Instagram story - 16): aarde 1323 x 1323 op (-121.5, 1369.5), middelpunt (540, 2031).
+// Figma ("09 · Slaapscore"): aarde 1323 x 1323 op (-121.5, 1369.5), middelpunt (540, 2031).
 // Aarde draait 1x per 20 s tegen de klok in, zon en maan 2x per 20 s met de klok mee.
 const AARDE_RONDE = 20; // seconden
 const AARDE_MIDDEN = { x: 540, y: 2031 };

@@ -1,6 +1,6 @@
 @use "../variables" as *;
 
-// Deel 9: slaapscore (Figma: Instagram story - 16)
+// Deel 9: slaapscore (Figma: "09 · Slaapscore")
 // De teller loopt van 0 naar 96: traag beginnen, dan steeds sneller (zoals bij de stappen).
 .slaap,
 .wekker {
@@ -44,7 +44,7 @@
   --vertraging: 3.4s;
 }
 
-// Deel 11: wekker (Figma: Instagram story - 21)
+// Deel 11: wekker (Figma: "11 · Wekker")
 .wekker__titel {
   top: cq(277.24 + $kop-verschuiving);
   width: cq(940);

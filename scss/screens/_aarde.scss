@@ -1,6 +1,6 @@
 @use "../variables" as *;
 
-// Draaiende pixelaarde met zon en maan (Figma: Instagram story - 16, 17 en 21)
+// Draaiende pixelaarde met zon en maan (Figma: "09 · Slaapscore", "10 · Quiz wekker" en "11 · Wekker")
 // Getekend door js/aarde.js op een canvas, puntje per puntje op het LED-raster.
 // Het canvas dekt de onderkant van het scherm (vanaf y = 1125 in Figma-pixels).
 .aarde__canvas {

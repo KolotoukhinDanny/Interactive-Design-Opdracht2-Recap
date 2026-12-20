@@ -1,6 +1,6 @@
 @use "../variables" as *;
 
-// Deel 7: quiz (Figma: Instagram story - 20)
+// Deel 7: quiz (Figma: "07 · Quiz Empire State Building")
 // Het scherm wacht op een antwoord. Juist: het antwoord kleurt blauw. Fout: het gekozen antwoord
 // wordt grijs en schudt (het juiste antwoord wordt niet getoond, dat doet het volgende scherm).
 // Na de feedback-animatie (1,4 s) gaat het verhaal verder.
@@ -153,7 +153,7 @@ $quiz-blauw: #0034ff;
   }
 }
 
-// ----- Quiz wekker (Figma: Instagram story - 17) -----
+// ----- Quiz wekker (Figma: "10 · Quiz wekker") -----
 .quiz--wekker {
   .quiz__vraag {
     top: cq(277.24 + $kop-verschuiving);
