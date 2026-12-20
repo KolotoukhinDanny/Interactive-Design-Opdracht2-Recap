@@ -1,0 +1,18 @@
+@use "variables" as *;
+
+// Kop van elk story-scherm: logo + lijn eronder (Figma: Vector + Line 9)
+.story-kop {
+  position: absolute;
+  inset: 0 0 auto;
+  height: cq(204.61 + $kop-verschuiving);
+  border-bottom: max(1px, #{cq(1)}) solid $kleur-licht;
+  width: cq(1076);
+}
+
+.story-kop__logo {
+  position: absolute;
+  top: cq(42.12 + $kop-verschuiving);
+  left: cq(493.15);
+  width: cq(94);
+  height: auto;
+}

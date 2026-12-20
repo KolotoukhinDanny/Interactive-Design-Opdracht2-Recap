@@ -1,0 +1,15 @@
+@use "base";
+@use "stage";
+@use "progress";
+@use "screens";
+@use "led";
+@use "story-kop";
+@use "animaties";
+@use "knop";
+@use "pauze-knop";
+
+// Schermen
+@use "screens/intro";
+@use "screens/stappen";
+@use "screens/reis";
+@use "screens/hart";

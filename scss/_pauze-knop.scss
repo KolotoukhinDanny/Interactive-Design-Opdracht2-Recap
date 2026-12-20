@@ -1,0 +1,51 @@
+@use "variables" as *;
+
+// Stap 5: zichtbare pauzeknop, rechts in de kop op de hoogte van het logo
+.pauze-knop {
+  position: absolute;
+  z-index: 20;
+  top: cq(42.12 + $kop-verschuiving + 21); // verticaal gecentreerd op het logo
+  right: cq(60);
+  display: grid;
+  place-items: center;
+  width: cq(80);
+  height: cq(80);
+  border: cq(3) solid $kleur-licht;
+  background-color: $kleur-scherm;
+  box-shadow: cq(6) cq(6) 0 0 $kleur-schaduw;
+  color: $kleur-licht;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  svg {
+    width: cq(36);
+    height: cq(36);
+    fill: currentColor;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: $kleur-licht;
+    color: $kleur-scherm;
+  }
+
+  &:focus-visible {
+    outline: cq(4) solid $kleur-licht;
+    outline-offset: cq(6);
+  }
+
+  &:active {
+    translate: cq(3) cq(3);
+    box-shadow: cq(3) cq(3) 0 0 $kleur-schaduw;
+  }
+}
+
+// Toon pauze-icoon tijdens afspelen, speel-icoon wanneer gepauzeerd
+.pauze-knop__speel,
+.pauze-knop[aria-pressed="true"] .pauze-knop__pauze {
+  display: none;
+}
+
+.pauze-knop[aria-pressed="true"] .pauze-knop__speel {
+  display: block;
+}

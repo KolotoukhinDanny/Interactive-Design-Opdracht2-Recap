@@ -1,0 +1,62 @@
+@use "variables" as *;
+
+// Knop "Get started": witte rand, harde schaduw.
+// Bij hover schuift het witte label naar beneden en het zwarte label komt van boven.
+.knop {
+  position: relative;
+  display: block;
+  width: cq(273);
+  height: cq(95);
+  overflow: hidden;
+  border: cq(3) solid $kleur-licht;
+  background-color: $kleur-scherm;
+  box-shadow: cq(8) cq(8) 0 0 $kleur-schaduw;
+  font-family: $font-tekst;
+  font-size: cq(48);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $kleur-licht;
+  }
+
+  &:focus-visible {
+    outline: cq(4) solid $kleur-licht;
+    outline-offset: cq(8);
+  }
+
+  &:active {
+    translate: cq(4) cq(4);
+    box-shadow: cq(4) cq(4) 0 0 $kleur-schaduw;
+  }
+}
+
+.knop__label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  // Teko staat optisch iets te hoog; kleine correctie zodat het label gecentreerd oogt
+  padding-top: cq(6);
+  color: $kleur-licht;
+  transition: translate 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+
+  .knop:hover &,
+  .knop:focus-visible & {
+    translate: 0 100%;
+  }
+}
+
+.knop__label--hover {
+  color: $kleur-scherm;
+  translate: 0 -100%;
+
+  .knop:hover &,
+  .knop:focus-visible & {
+    translate: 0 0;
+  }
+}

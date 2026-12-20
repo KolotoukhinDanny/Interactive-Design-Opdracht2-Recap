@@ -1,0 +1,46 @@
+@use "variables" as *;
+
+// Stap 2: voortgangsbalkjes
+.progress {
+  position: absolute;
+  inset: cq(24) cq(24) auto;
+  z-index: 10;
+  display: flex;
+  gap: cq(8);
+  pointer-events: none;
+}
+
+.progress__balk {
+  flex: 1;
+  height: cq(6);
+  border-radius: cq(6);
+  background-color: rgba($kleur-licht, 0.35);
+  overflow: hidden;
+}
+
+.progress__vulling {
+  display: block;
+  height: 100%;
+  background-color: $kleur-licht;
+  transform: scaleX(0);
+  transform-origin: left;
+
+  // Balkjes vóór het actieve scherm: vol
+  .progress__balk.is-klaar & {
+    transform: scaleX(1);
+  }
+
+  // Actief balkje: vult zich in de duur van het scherm (--duur via JS uit data-duur)
+  .progress__balk.is-actief & {
+    animation: vul var(--duur, 5000ms) linear forwards;
+  }
+}
+
+@keyframes vul {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

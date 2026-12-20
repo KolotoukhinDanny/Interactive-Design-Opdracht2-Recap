@@ -1,0 +1,40 @@
+@use "variables" as *;
+
+// Tekst faadt in vanaf onder. Start pas als het scherm actief is
+// en pauzeert mee met de story (zie .is-gepauzeerd in _stage.scss).
+// Vertraging per element via --vertraging.
+.fade-omhoog {
+  opacity: 0;
+
+  .screen.is-actief & {
+    animation: fade-omhoog 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--vertraging, 0s) both;
+  }
+}
+
+@keyframes fade-omhoog {
+  from {
+    opacity: 0;
+    transform: translateY(#{cq(60)});
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Stap 5 (alvast): minder beweging = korte fade zonder verschuiving
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-actief .fade-omhoog {
+    animation-name: fade;
+    animation-duration: 0.3s;
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

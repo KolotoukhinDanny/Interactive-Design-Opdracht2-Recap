@@ -1,0 +1,25 @@
+@use "variables" as *;
+
+.screens {
+  position: absolute;
+  inset: 0;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  opacity: 0;
+
+  &.is-actief {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+// Tijdelijk: verwijderen zodra de echte schermen gebouwd zijn
+.screen__placeholder {
+  font-size: cq(96);
+}

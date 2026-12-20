@@ -1,0 +1,52 @@
+@use "../variables" as *;
+
+// Deel 1: stappen (Figma: Instagram story - 5)
+.stappen {
+  display: block;
+  text-align: center;
+
+  p {
+    position: absolute;
+    left: 50%;
+    white-space: nowrap;
+    // translate (niet transform) zodat de fade-animatie dit niet overschrijft
+    translate: -50% 0;
+  }
+}
+
+.stappen__intro {
+  top: cq(512.28);
+  font-family: $font-tekst;
+  font-size: cq(96);
+  line-height: 1;
+  --vertraging: 0.1s;
+}
+
+.stappen__getal {
+  top: cq(781.5);
+  font-family: $font-titel;
+  font-size: cq(80);
+  line-height: normal;
+  color: $kleur-neon;
+  font-variant-numeric: tabular-nums;
+  --vertraging: 0.5s;
+}
+
+.stappen__eenheid {
+  top: cq(887.2);
+  font-family: $font-titel;
+  font-size: cq(128);
+  line-height: normal;
+  --vertraging: 0.6s;
+}
+
+.stappen .stappen__gemiddelde {
+  top: cq(1179.86);
+  width: cq(940);
+  white-space: normal;
+  font-family: $font-tekst;
+  font-size: cq(96);
+  line-height: 1;
+  // Verschijnt nadat de teller klaar is (1700 ms + 2600 ms)
+  --vertraging: 4.4s;
+}

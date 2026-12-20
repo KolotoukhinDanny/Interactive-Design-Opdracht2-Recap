@@ -1,0 +1,62 @@
+@use "../variables" as *;
+
+// Intro (Figma: Instagram story - 2). Posities volgen het 1080 x 1920-frame.
+.intro {
+  display: block;
+  text-align: center;
+  background: radial-gradient(
+    closest-side,
+    $verloop-midden 0%,
+    $verloop-tussen 50%,
+    $verloop-rand 100%
+  );
+  background-color: $verloop-rand;
+
+  // Monotone ruis (Figma noise-effect, ±12% dekking)
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: cq(200);
+  }
+}
+
+.intro__logo {
+  position: absolute;
+  top: cq(42.12 + $kop-verschuiving);
+  left: cq(493.15);
+  width: cq(94);
+  height: auto;
+}
+
+.intro__titel {
+  position: absolute;
+  top: cq(394.92);
+  left: cq(98);
+  width: cq(884);
+  font-family: $font-titel;
+  font-size: cq(128);
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.intro__tekst {
+  position: absolute;
+  top: cq(828);
+  left: 50%;
+  width: cq(604.5);
+  translate: -50% 0;
+  font-family: $font-tekst;
+  font-size: cq(64);
+  line-height: 1;
+}
+
+.intro__knop {
+  position: absolute;
+  top: cq(1515);
+  left: cq(403.5);
+}

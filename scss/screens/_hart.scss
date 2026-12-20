@@ -1,0 +1,184 @@
+@use "../variables" as *;
+@use "hart-keyframes";
+
+// Deel 2: hartslag (Figma: Instagram story - 7 -> 8)
+//   Fase 1 (0 - 3 s): de hartslaglijn tekent zich 3 keer (1 s per slag, uit Figma Motion)
+//   Fase 2 (vanaf 3 s): pixelhart verschijnt, lijn blijft staan, tekst faadt in
+//   De pixelpulsen lopen de hele tijd door (1 s-lus)
+$fase-2: 3s;
+$slagen: 3;
+
+$kleur-hart: #ff0080;
+
+.hart {
+  display: block;
+  text-align: center;
+}
+
+.hart__kaart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+// ----- Teksten -----
+.hart p {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  font-family: $font-tekst;
+  font-size: cq(96);
+  line-height: 1;
+}
+
+.hart .hart__meten {
+  top: cq(287.5);
+  width: cq(688);
+  line-height: normal;
+}
+
+.hart .hart__gemiddeld {
+  top: cq(340);
+  white-space: nowrap;
+  --vertraging: #{$fase-2 + 0.3s};
+}
+
+.hart .hart__getal {
+  top: cq(753);
+  font-family: $font-titel;
+  font-size: cq(128);
+  line-height: normal;
+  white-space: nowrap;
+  --vertraging: #{$fase-2 + 0.6s};
+}
+
+.hart .hart__eenheid {
+  top: cq(1335);
+  white-space: nowrap;
+  --vertraging: #{$fase-2 + 0.9s};
+}
+
+.hart .hart__totaal {
+  top: cq(1483.5);
+  width: cq(940);
+  --vertraging: #{$fase-2 + 1.6s};
+}
+
+// ----- Beginstanden -----
+.hart__puls,
+.hart__hart {
+  opacity: 0;
+}
+
+.hart__hart {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+// ----- Animaties -----
+.screen.is-actief {
+  // Fase 1-tekst faadt in en weer uit vlak voor het hart komt
+  .hart__meten {
+    animation:
+      fade-omhoog 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both,
+      hart-uit 0.4s ease-in #{$fase-2 - 0.4s} forwards;
+  }
+
+  // Pulsen: naam per band staat in _hart-keyframes.scss
+  .hart__puls {
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+  }
+
+  // Lijn wordt onthuld door een groeiend masker, kop loopt mee
+  .hart__onthul {
+    animation: hart-onthul 1s linear $slagen both;
+  }
+
+  .hart__kop {
+    animation:
+      hart-kop-zicht 1s linear $slagen both,
+      hart-kop-pad 1s linear $slagen both;
+  }
+
+  // Lijn vervaagt na elke slag; in fase 2 komt hij terug en blijft staan
+  .hart__lijn {
+    animation:
+      hart-spoor 1s linear $slagen both,
+      hart-aan 0.6s ease-out $fase-2 forwards;
+  }
+
+  // Hart springt tevoorschijn en klopt daarna mee op de puls
+  .hart__hart {
+    animation:
+      hart-verschijn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) $fase-2 both,
+      hart-klop 1s ease-in-out #{$fase-2 + 1s} infinite;
+  }
+}
+
+@keyframes hart-uit {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hart-aan {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hart-verschijn {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+// Slag valt samen met de piek van de puls (41% van elke seconde)
+@keyframes hart-klop {
+  0%,
+  30%,
+  65%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+  41% {
+    opacity: 1;
+    scale: 1.05;
+  }
+}
+
+// Stap 5: minder beweging = geen pulsen, geen tekenende lijn, alleen fades
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-actief {
+    .hart__puls,
+    .hart__onthul {
+      animation: none;
+    }
+
+    .hart__kop {
+      animation: none;
+      opacity: 0;
+    }
+
+    .hart__lijn {
+      animation: none;
+    }
+
+    .hart__hart {
+      animation: hart-aan 0.3s ease-out $fase-2 both;
+    }
+  }
+}

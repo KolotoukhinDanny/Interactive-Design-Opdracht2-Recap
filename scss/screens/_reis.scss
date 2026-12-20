@@ -1,0 +1,266 @@
+@use "../variables" as *;
+
+// Deel 1: Brussel naar Lissabon (Figma: Instagram story - 11)
+// Tijdlijn uit Figma Motion: 6 s, start wanneer het scherm actief wordt.
+//   0 - 1 s     Brussel knippert
+//   1,1 s       loper (wit bolletje) verschijnt
+//   1,4 - 4,3 s groen pad verschijnt stap voor stap (vertraging per stuk via --t)
+//   4,3 s       aankomst in Lissabon: knipperen + ring die uitdijt
+//   4,5 s       "to Lisbon." faadt in
+$tijdlijn: 6s;
+
+// Alles (titel, kaart, "to Lisbon.") hoger dan in Figma, in Figma-px
+$reis-verschuiving: -153; // veelvoud van 9 zodat de kaart op het LED-raster blijft
+
+.reis {
+  display: block;
+}
+
+.reis__kaart {
+  position: absolute;
+  inset: 0;
+  translate: 0 cq($reis-verschuiving);
+  width: 100%;
+  height: 100%;
+}
+
+.reis__titel {
+  position: absolute;
+  top: cq(512.28 + $reis-verschuiving);
+  left: 50%;
+  translate: -50% 0;
+  font-family: $font-tekst;
+  font-size: cq(96);
+  line-height: 1;
+  white-space: nowrap;
+  --vertraging: 0.1s;
+}
+
+.reis__bestemming {
+  position: absolute;
+  top: cq(1660 + $reis-verschuiving);
+  left: cq(406);
+  font-family: $font-tekst;
+  font-size: cq(96);
+  line-height: normal;
+  white-space: nowrap;
+  --vertraging: 4.5s;
+}
+
+
+// ----- Beginstanden -----
+.reis__pad > g,
+.reis__loper,
+.reis__ring {
+  opacity: 0;
+}
+
+.reis__stad--lissabon {
+  opacity: 0.25;
+}
+
+.reis__ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+// ----- Animaties (alleen op het actieve scherm, pauzeren mee met de story) -----
+.screen.is-actief {
+  .reis__pad > g {
+    animation: reis-aan 0.05s linear var(--t) both;
+  }
+
+  .reis__stad--brussel {
+    animation: reis-brussel $tijdlijn linear both;
+  }
+
+  .reis__stad--lissabon {
+    animation: reis-lissabon $tijdlijn linear both;
+  }
+
+  .reis__loper {
+    animation:
+      reis-loper-zicht $tijdlijn linear both,
+      reis-loper-pad $tijdlijn linear both;
+  }
+
+  .reis__ring {
+    animation: reis-ring $tijdlijn linear both;
+  }
+}
+
+@keyframes reis-aan {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Brussel knippert 4x in de eerste seconde
+@keyframes reis-brussel {
+  0%     { opacity: 1;   animation-timing-function: step-end; }
+  2.083% { opacity: 0.1; animation-timing-function: step-end; }
+  4.167% { opacity: 1;   animation-timing-function: step-end; }
+  6.25%  { opacity: 0.1; animation-timing-function: step-end; }
+  8.333% { opacity: 1;   animation-timing-function: step-end; }
+  10.417% { opacity: 0.1; animation-timing-function: step-end; }
+  12.5%  { opacity: 1;   animation-timing-function: step-end; }
+  14.583% { opacity: 0.1; animation-timing-function: step-end; }
+  16.667%,
+  100%   { opacity: 1; }
+}
+
+// Lissabon licht op en knippert bij aankomst
+@keyframes reis-lissabon {
+  0%      { opacity: 0.25; animation-timing-function: step-end; }
+  71.667% { opacity: 1;   animation-timing-function: step-end; }
+  72.833% { opacity: 0.3; animation-timing-function: step-end; }
+  74%     { opacity: 1;   animation-timing-function: step-end; }
+  75.167% { opacity: 0.3; animation-timing-function: step-end; }
+  76.333%,
+  100%    { opacity: 1; }
+}
+
+// Ring-puls bij aankomst
+@keyframes reis-ring {
+  0%      { opacity: 0; scale: 1; animation-timing-function: step-end; }
+  71.667% { opacity: 1; scale: 1; animation-timing-function: ease-out; }
+  83.333%,
+  100%    { opacity: 0; scale: 3.5; }
+}
+
+// Loper: zichtbaar tijdens de wandeling, vervaagt bij aankomst
+@keyframes reis-loper-zicht {
+  0%      { opacity: 0; animation-timing-function: step-end; }
+  18.333% { opacity: 1; }
+  71.667% { opacity: 1; animation-timing-function: ease-out; }
+  75%,
+  100%    { opacity: 0; }
+}
+
+// Loper springt van bolletje naar bolletje (9px-raster), posities uit Figma Motion
+@keyframes reis-loper-pad {
+  0% { translate: 0px 0px; animation-timing-function: step-end; }
+  18.333% { translate: 0px 0px; animation-timing-function: step-end; }
+  21.475% { translate: -9px 0px; animation-timing-function: step-end; }
+  22.815% { translate: -18px 0px; animation-timing-function: step-end; }
+  23.862% { translate: -27px 9px; animation-timing-function: step-end; }
+  24.755% { translate: -27px 18px; animation-timing-function: step-end; }
+  25.552% { translate: -27px 27px; animation-timing-function: step-end; }
+  26.282% { translate: -36px 27px; animation-timing-function: step-end; }
+  26.958% { translate: -36px 36px; animation-timing-function: step-end; }
+  27.595% { translate: -36px 45px; animation-timing-function: step-end; }
+  28.2% { translate: -45px 45px; animation-timing-function: step-end; }
+  28.777% { translate: -45px 54px; animation-timing-function: step-end; }
+  29.33% { translate: -45px 63px; animation-timing-function: step-end; }
+  29.863% { translate: -45px 72px; animation-timing-function: step-end; }
+  30.38% { translate: -45px 81px; animation-timing-function: step-end; }
+  30.88% { translate: -45px 90px; animation-timing-function: step-end; }
+  31.368% { translate: -45px 99px; animation-timing-function: step-end; }
+  31.843% { translate: -45px 108px; animation-timing-function: step-end; }
+  32.308% { translate: -45px 117px; animation-timing-function: step-end; }
+  32.763% { translate: -36px 117px; animation-timing-function: step-end; }
+  33.21% { translate: -36px 126px; animation-timing-function: step-end; }
+  33.648% { translate: -36px 135px; animation-timing-function: step-end; }
+  34.078% { translate: -45px 135px; animation-timing-function: step-end; }
+  34.502% { translate: -45px 144px; animation-timing-function: step-end; }
+  34.92% { translate: -45px 153px; animation-timing-function: step-end; }
+  35.332% { translate: -54px 153px; animation-timing-function: step-end; }
+  35.738% { translate: -63px 153px; animation-timing-function: step-end; }
+  36.14% { translate: -63px 162px; animation-timing-function: step-end; }
+  36.538% { translate: -72px 162px; animation-timing-function: step-end; }
+  36.932% { translate: -81px 162px; animation-timing-function: step-end; }
+  37.322% { translate: -90px 162px; animation-timing-function: step-end; }
+  37.707% { translate: -99px 162px; animation-timing-function: step-end; }
+  38.09% { translate: -99px 171px; animation-timing-function: step-end; }
+  38.47% { translate: -99px 180px; animation-timing-function: step-end; }
+  38.847% { translate: -108px 180px; animation-timing-function: step-end; }
+  39.22% { translate: -108px 189px; animation-timing-function: step-end; }
+  39.593% { translate: -108px 198px; animation-timing-function: step-end; }
+  39.962% { translate: -108px 207px; animation-timing-function: step-end; }
+  40.33% { translate: -108px 216px; animation-timing-function: step-end; }
+  40.697% { translate: -117px 216px; animation-timing-function: step-end; }
+  41.06% { translate: -117px 225px; animation-timing-function: step-end; }
+  41.423% { translate: -126px 225px; animation-timing-function: step-end; }
+  41.785% { translate: -126px 234px; animation-timing-function: step-end; }
+  42.145% { translate: -126px 243px; animation-timing-function: step-end; }
+  42.503% { translate: -135px 243px; animation-timing-function: step-end; }
+  42.862% { translate: -135px 252px; animation-timing-function: step-end; }
+  43.22% { translate: -144px 252px; animation-timing-function: step-end; }
+  43.577% { translate: -144px 261px; animation-timing-function: step-end; }
+  43.933% { translate: -144px 270px; animation-timing-function: step-end; }
+  44.288% { translate: -144px 279px; animation-timing-function: step-end; }
+  44.645% { translate: -144px 288px; animation-timing-function: step-end; }
+  45% { translate: -144px 297px; animation-timing-function: step-end; }
+  45.355% { translate: -135px 297px; animation-timing-function: step-end; }
+  45.712% { translate: -135px 306px; animation-timing-function: step-end; }
+  46.067% { translate: -135px 315px; animation-timing-function: step-end; }
+  46.423% { translate: -144px 315px; animation-timing-function: step-end; }
+  46.78% { translate: -144px 324px; animation-timing-function: step-end; }
+  47.138% { translate: -144px 333px; animation-timing-function: step-end; }
+  47.497% { translate: -153px 333px; animation-timing-function: step-end; }
+  47.855% { translate: -153px 342px; animation-timing-function: step-end; }
+  48.215% { translate: -162px 342px; animation-timing-function: step-end; }
+  48.577% { translate: -171px 342px; animation-timing-function: step-end; }
+  48.94% { translate: -180px 342px; animation-timing-function: step-end; }
+  49.303% { translate: -189px 342px; animation-timing-function: step-end; }
+  49.67% { translate: -198px 342px; animation-timing-function: step-end; }
+  50.038% { translate: -207px 342px; animation-timing-function: step-end; }
+  50.407% { translate: -207px 351px; animation-timing-function: step-end; }
+  50.78% { translate: -207px 360px; animation-timing-function: step-end; }
+  51.153% { translate: -216px 360px; animation-timing-function: step-end; }
+  51.53% { translate: -216px 369px; animation-timing-function: step-end; }
+  51.91% { translate: -216px 378px; animation-timing-function: step-end; }
+  52.293% { translate: -225px 378px; animation-timing-function: step-end; }
+  52.678% { translate: -225px 387px; animation-timing-function: step-end; }
+  53.068% { translate: -234px 387px; animation-timing-function: step-end; }
+  53.462% { translate: -243px 387px; animation-timing-function: step-end; }
+  53.86% { translate: -252px 387px; animation-timing-function: step-end; }
+  54.262% { translate: -261px 387px; animation-timing-function: step-end; }
+  54.668% { translate: -261px 396px; animation-timing-function: step-end; }
+  55.08% { translate: -270px 396px; animation-timing-function: step-end; }
+  55.498% { translate: -279px 405px; animation-timing-function: step-end; }
+  55.922% { translate: -279px 414px; animation-timing-function: step-end; }
+  56.352% { translate: -288px 414px; animation-timing-function: step-end; }
+  56.79% { translate: -288px 423px; animation-timing-function: step-end; }
+  57.237% { translate: -288px 432px; animation-timing-function: step-end; }
+  57.692% { translate: -297px 432px; animation-timing-function: step-end; }
+  58.157% { translate: -297px 441px; animation-timing-function: step-end; }
+  58.632% { translate: -306px 441px; animation-timing-function: step-end; }
+  59.12% { translate: -306px 450px; animation-timing-function: step-end; }
+  59.62% { translate: -315px 450px; animation-timing-function: step-end; }
+  60.137% { translate: -324px 450px; animation-timing-function: step-end; }
+  60.67% { translate: -324px 459px; animation-timing-function: step-end; }
+  61.223% { translate: -333px 459px; animation-timing-function: step-end; }
+  61.8% { translate: -342px 459px; animation-timing-function: step-end; }
+  62.405% { translate: -351px 459px; animation-timing-function: step-end; }
+  63.042% { translate: -360px 459px; animation-timing-function: step-end; }
+  63.718% { translate: -360px 468px; animation-timing-function: step-end; }
+  64.448% { translate: -369px 468px; animation-timing-function: step-end; }
+  65.245% { translate: -369px 477px; animation-timing-function: step-end; }
+  66.138% { translate: -369px 486px; animation-timing-function: step-end; }
+  67.185% { translate: -360px 486px; animation-timing-function: step-end; }
+  68.525% { translate: -369px 495px; animation-timing-function: step-end; }
+  71.667% { translate: -369px 504px; animation-timing-function: step-end; }
+  100% { translate: -369px 504px; animation-timing-function: step-end; }
+}
+
+// Stap 5: minder beweging = meteen de eindstand tonen
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-actief {
+    .reis__pad > g,
+    .reis__stad--brussel,
+    .reis__stad--lissabon {
+      animation: none;
+      opacity: 1;
+    }
+
+    .reis__loper,
+    .reis__ring {
+      animation: none;
+      opacity: 0;
+    }
+  }
+}
