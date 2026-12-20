@@ -1,0 +1,1 @@
+Dit project is een schoolopdracht voor het opleidingsonderdeel Interactive Design (Howest, Web Development & Design). Het is niet commercieel en niet bedoeld voor publicatie. De rechten op gebruikte beelden, muziek en lettertypes liggen bij hun rechthebbenden.
