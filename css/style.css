@@ -2726,3 +2726,182 @@ body {
     animation: hart-aan 0.3s ease-out 3s both;
   }
 }
+.wereld {
+  display: block;
+  text-align: center;
+}
+
+.wereld__titel,
+.wereld__tekst,
+.wereld__aantal {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+.wereld__titel {
+  top: 29.1768518519cqw;
+  --vertraging: 0.1s;
+  font-family: "Teko", sans-serif;
+  font-size: 8.8888888889cqw;
+  line-height: 1;
+}
+
+.wereld__aantal {
+  top: 130.6018518519cqw;
+  --vertraging: 0s;
+  font-family: "superscore-xwide-vf", sans-serif;
+  font-size: 11.8518518519cqw;
+  line-height: normal;
+  color: #8436ea;
+}
+
+.wereld__tekst {
+  top: 146.5740740741cqw;
+  --vertraging: 7.6s;
+  font-family: "Teko", sans-serif;
+  font-size: 8.8888888889cqw;
+  line-height: 1;
+}
+
+.wereld__venster {
+  position: absolute;
+  top: 37.037037037cqw;
+  left: 0;
+  width: 100cqw;
+  height: 87.037037037cqw;
+  overflow: hidden;
+}
+
+@property --pan {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: false;
+}
+.wereld__inhoud {
+  position: absolute;
+  top: -62.037037037cqw;
+  left: 0;
+  width: 100cqw;
+  height: 177.7777777778cqw;
+  overflow: visible;
+  translate: round(up, var(--pan) * 172.5cqw, 0.8333333333cqw) 0;
+}
+
+.wereld__land,
+.wereld__inslag {
+  opacity: 0;
+}
+
+.wereld__boog path {
+  visibility: hidden;
+  stroke-dasharray: 0 1;
+}
+
+.wereld__boog path:first-child {
+  stroke: #8338ec;
+  stroke-width: 8;
+  filter: url(#wereld-gloed);
+}
+
+.wereld__kern {
+  stroke: #fff;
+  stroke-width: 3;
+  opacity: 0.95;
+}
+
+.wereld__inslag {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.screen.is-actief .wereld__inhoud {
+  animation: wereld-pan 9s linear both;
+}
+.screen.is-actief .wereld__land {
+  animation: wereld-selectie 0.12s linear var(--t) both;
+}
+.screen.is-actief .wereld__boog path {
+  animation: wereld-boog var(--duur) ease-in-out var(--start) both;
+}
+.screen.is-actief .wereld__boog .wereld__kern {
+  animation: wereld-boog var(--duur) ease-in-out var(--start) both, wereld-dimmen 0.4s ease-out calc(var(--start) + var(--duur)) both;
+}
+.screen.is-actief .wereld__inslag {
+  animation: wereld-inslag 0.5s ease-out var(--t) both;
+}
+
+@keyframes wereld-pan {
+  0%, 10% {
+    --pan: 1;
+    animation-timing-function: ease-in-out;
+  }
+  48.889%, 100% {
+    --pan: 0;
+  }
+}
+@keyframes wereld-selectie {
+  0% {
+    opacity: 0;
+    animation-timing-function: step-end;
+  }
+  0.1% {
+    opacity: 1;
+    animation-timing-function: step-end;
+  }
+  50% {
+    opacity: 0.35;
+    animation-timing-function: step-end;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes wereld-boog {
+  from {
+    stroke-dasharray: 0 1;
+    visibility: hidden;
+  }
+  to {
+    stroke-dasharray: 1 1;
+    visibility: visible;
+  }
+}
+@keyframes wereld-dimmen {
+  from {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0.4;
+  }
+}
+@keyframes wereld-inslag {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-actief .wereld__inhoud,
+  .screen.is-actief .wereld__land,
+  .screen.is-actief .wereld__boog path,
+  .screen.is-actief .wereld__kern,
+  .screen.is-actief .wereld__inslag {
+    animation: none;
+  }
+  .wereld__inhoud {
+    --pan: 0;
+  }
+  .wereld__land {
+    opacity: 1;
+  }
+  .wereld__boog path {
+    visibility: visible;
+    stroke-dasharray: 1 1;
+  }
+}

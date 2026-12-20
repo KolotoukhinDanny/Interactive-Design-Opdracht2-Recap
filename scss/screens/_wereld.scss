@@ -1,0 +1,209 @@
+@use "../variables" as *;
+
+// Deel 2: landen (Figma: Instagram story - 10)
+// Tijdlijn uit Figma Motion: 9 s, start wanneer het scherm actief wordt.
+//   0,2 s        België licht op (thuisbasis)
+//   0,5 s        VS licht op
+//   0,9 - 4,4 s  boog VS -> België tekent zich, de kaart schuift mee naar rechts
+//   4,4 s        inslag in België
+//   4,9 - 7,3 s  UK, Spanje, Frankrijk, Nederland, Duitsland lichten op (elk 0,6 s na elkaar)
+//   5,05 - 7,9 s bogen vanuit België naar die landen + inslag bij elke aankomst
+// Per element komt de timing uit een CSS-variabele in de HTML (--t, --start, --duur).
+$paars: #8436ea;
+
+.wereld {
+  display: block;
+  text-align: center;
+}
+
+.wereld__titel,
+.wereld__tekst,
+.wereld__aantal {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+.wereld__titel {
+  top: cq(275.11 + $kop-verschuiving);
+  --vertraging: 0.1s;
+  font-family: $font-tekst;
+  font-size: cq(96);
+  line-height: 1;
+}
+
+.wereld__aantal {
+  top: cq(1410.5);
+  --vertraging: 0s; // staat er al voor het eerste land (0,2 s) oplicht
+  font-family: $font-titel;
+  font-size: cq(128);
+  line-height: normal;
+  color: $paars;
+}
+
+.wereld__tekst {
+  top: cq(1583);
+  --vertraging: 7.6s; // na het laatste land (7,3 s)
+  font-family: $font-tekst;
+  font-size: cq(96);
+  line-height: 1;
+}
+
+// Figma: "Atlantic map" (venster, knipt af) > "Map content (pans)" (schuift)
+.wereld__venster {
+  position: absolute;
+  top: cq(400);
+  left: 0;
+  width: cq(1080);
+  height: cq(940);
+  overflow: hidden;
+}
+
+// Pan: --pan loopt van 1 (VS in beeld) naar 0 (Europa in beeld).
+// @property registreert --pan als <number>, anders kan de browser er niet tussen animeren.
+@property --pan {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: false;
+}
+
+.wereld__inhoud {
+  position: absolute;
+  top: cq(-670);
+  left: 0;
+  width: cq(1080);
+  height: cq(1920);
+  overflow: visible;
+  // round(up, ..., 9px): de kaart springt per LED-puntje (9 Figma-px), net als in Figma
+  translate: round(up, calc(var(--pan) * #{cq(1863)}), #{cq(9)}) 0;
+}
+
+// ----- Beginstanden -----
+.wereld__land,
+.wereld__inslag {
+  opacity: 0;
+}
+
+.wereld__boog path {
+  visibility: hidden;
+  stroke-dasharray: 0 1; // met pathLength="1": 0 getekend, 1 leeg
+}
+
+.wereld__boog path:first-child {
+  stroke: #8338ec;
+  stroke-width: 8;
+  filter: url(#wereld-gloed);
+}
+
+.wereld__kern {
+  stroke: $kleur-licht;
+  stroke-width: 3;
+  opacity: 0.95;
+}
+
+.wereld__inslag {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+// ----- Animaties (alleen op het actieve scherm, pauzeren mee met de story) -----
+.screen.is-actief {
+  .wereld__inhoud {
+    animation: wereld-pan 9s linear both;
+  }
+
+  // animationstart van deze animatie = "land geselecteerd" -> teller +1 (script.js)
+  .wereld__land {
+    animation: wereld-selectie 0.12s linear var(--t) both;
+  }
+
+  .wereld__boog path {
+    animation: wereld-boog var(--duur) ease-in-out var(--start) both;
+  }
+
+  .wereld__boog .wereld__kern {
+    animation:
+      wereld-boog var(--duur) ease-in-out var(--start) both,
+      wereld-dimmen 0.4s ease-out calc(var(--start) + var(--duur)) both;
+  }
+
+  .wereld__inslag {
+    animation: wereld-inslag 0.5s ease-out var(--t) both;
+  }
+}
+
+// Stilstaan tot 0,9 s, dan ease-in-out tot 4,4 s (zelfde curve als de VS-boog)
+@keyframes wereld-pan {
+  0%,
+  10% {
+    --pan: 1;
+    animation-timing-function: ease-in-out;
+  }
+  48.889%,
+  100% {
+    --pan: 0;
+  }
+}
+
+// Land knippert aan: 1 -> 0,35 -> 1 (elk 60 ms)
+@keyframes wereld-selectie {
+  0%   { opacity: 0;    animation-timing-function: step-end; }
+  0.1% { opacity: 1;    animation-timing-function: step-end; }
+  50%  { opacity: 0.35; animation-timing-function: step-end; }
+  100% { opacity: 1; }
+}
+
+// Path trim: de lijn tekent zich van begin naar eind
+@keyframes wereld-boog {
+  from {
+    stroke-dasharray: 0 1;
+    visibility: hidden;
+  }
+  to {
+    stroke-dasharray: 1 1;
+    visibility: visible;
+  }
+}
+
+@keyframes wereld-dimmen {
+  from { opacity: 0.95; }
+  to   { opacity: 0.4; }
+}
+
+@keyframes wereld-inslag {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 3;
+  }
+}
+
+// Minder beweging: meteen de eindstand tonen (kaart op Europa, alle landen en bogen zichtbaar)
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-actief {
+    .wereld__inhoud,
+    .wereld__land,
+    .wereld__boog path,
+    .wereld__kern,
+    .wereld__inslag {
+      animation: none;
+    }
+  }
+
+  .wereld__inhoud {
+    --pan: 0;
+  }
+
+  .wereld__land {
+    opacity: 1;
+  }
+
+  .wereld__boog path {
+    visibility: visible;
+    stroke-dasharray: 1 1;
+  }
+}

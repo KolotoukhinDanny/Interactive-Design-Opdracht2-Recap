@@ -185,7 +185,22 @@ function verstrekenTijd() {
   return anim ? Number(anim.currentTime) : 0;
 }
 
+// Teller die items telt (bv. landen): telt hoeveel items hun --t al voorbij zijn.
+// Gebruikt dezelfde klok (het balkje), dus pauzeert mee en begint opnieuw bij 0.
+function updateItemTellers(t) {
+  schermen[huidigScherm].querySelectorAll("[data-tel-items]").forEach((el) => {
+    const items = schermen[huidigScherm].querySelectorAll(el.dataset.telItems);
+    let aantal = 0;
+    items.forEach((item) => {
+      const start = parseFloat(item.style.getPropertyValue("--t")) * 1000 || 0;
+      if (minderBeweging.matches || t >= start) aantal++;
+    });
+    if (el.textContent !== String(aantal)) el.textContent = aantal;
+  });
+}
+
 function updateTellers() {
+  updateItemTellers(verstrekenTijd());
   const tellers = schermen[huidigScherm].querySelectorAll("[data-teller]");
   if (tellers.length) {
     const t = verstrekenTijd();
