@@ -6,5 +6,5 @@
   background-color: $kleur-scherm;
   background-image: radial-gradient(circle, $kleur-led cq(3.5), transparent calc(#{cq(3.5)} + 0.5px));
   background-size: cq(9) cq(9);
-  background-position: cq(1) cq(2.5);
+  background-position: 0 cq(1.5); // middelpunten op (4.5, 6) + 9px, net als in Figma en de SVG-kaarten
 }

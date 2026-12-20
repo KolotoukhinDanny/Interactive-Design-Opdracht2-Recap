@@ -168,13 +168,14 @@ stage.addEventListener('contextmenu', (e) => e.preventDefault());
 
 // ===== Stap 1: pijltjestoetsen =====
 document.addEventListener('keydown', (e) => {
+  if (stage.hidden) return; // recap is dicht: Tab/Enter werken gewoon op de banner
+  if (e.key === 'Escape') sluitRecap();
   if (e.key === 'ArrowRight' && magVerder()) volgende();
   if (e.key === 'ArrowLeft') vorige();
 });
 
 // ===== Schermen =====
 // Knoppen met data-verder (Get started, Continue): beantwoorden het scherm en gaan verder
-// Stap 4: start de muziek bij de eerste klik op "Get started"
 document.querySelectorAll('[data-verder]').forEach((knop) => {
   knop.addEventListener('click', () => {
     startMuziek();
@@ -191,7 +192,7 @@ if (muziek) {
   muziek.volume = MUZIEK_VOLUME;
 }
 
-// Browsers spelen pas geluid af na een klik: daarom start de muziek bij "Get started"
+// Browsers spelen pas geluid af na een klik: daarom start de muziek bij de klik op de banner
 function startMuziek() {
   if (!muziek || muziekGestart) return;
   muziekGestart = true;
@@ -358,5 +359,71 @@ function updateTellers() {
 }
 requestAnimationFrame(updateTellers);
 
+// ===== Stap 6: instapbanner =====
+// Klik op "GET STARTED": de knop groeit uit tot de recap (View Transition), de muziek start.
+// Zonder View Transitions (of met minder beweging) faadt de recap gewoon in.
+const banner = document.querySelector('.banner');
+const bannerKnop = banner.querySelector('.intro__knop');
+const sluitKnop = document.querySelector('.sluit-knop');
+
+function wissel(update) {
+  if (document.startViewTransition && !minderBeweging.matches) {
+    document.startViewTransition(update);
+  } else {
+    update();
+    stage.classList.remove('is-infaden');
+    void stage.offsetWidth; // reflow: fade opnieuw starten
+    stage.classList.add('is-infaden');
+  }
+}
+
+// Alles terug naar het begin (ook de quizzen), zodat "opnieuw bekijken" echt opnieuw is
+function resetStory() {
+  beantwoord.clear();
+  gepauzeerdMetKnop = false;
+  stage.classList.remove('is-gepauzeerd');
+  pauzeKnop.setAttribute('aria-pressed', 'false');
+  pauzeKnop.setAttribute('aria-label', 'Pauzeren');
+  document.querySelectorAll('.quiz').forEach((quiz) => {
+    quiz.classList.remove('is-beantwoord');
+    quiz.querySelectorAll('.quiz__antwoord').forEach((knop) => {
+      knop.classList.remove('is-juist', 'is-fout');
+      knop.removeAttribute('aria-pressed');
+    });
+    quiz.querySelector('.quiz__feedback').textContent = '';
+  });
+}
+
+function openRecap() {
+  resetStory();
+  startMuziek(); // binnen de klik, anders blokkeert de browser het geluid
+  wissel(() => {
+    banner.hidden = true;
+    stage.hidden = false;
+    toonScherm(0);
+    stage.focus(); // toetsenbord: focus gaat mee naar de story
+  });
+}
+
+function sluitRecap() {
+  // Muziek stopt en begint de volgende keer opnieuw vanaf het begin
+  if (muziek) {
+    muziek.pause();
+    muziek.currentTime = 0;
+  }
+  muziekGestart = false;
+  muziekLiep = false;
+  wissel(() => {
+    stage.hidden = true;
+    banner.hidden = false;
+    // "Bekijk opnieuw": zelfde knop, ander label
+    bannerKnop.querySelectorAll('.knop__label').forEach((label) => (label.textContent = 'WATCH AGAIN ↻'));
+    bannerKnop.focus(); // focus terug naar de banner
+  });
+}
+
+bannerKnop.addEventListener('click', openRecap);
+sluitKnop.addEventListener('click', sluitRecap);
+
 // ===== Start =====
-toonScherm(0);
+// De recap blijft dicht tot er op de banner geklikt wordt.

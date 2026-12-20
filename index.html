@@ -11,9 +11,26 @@
     <link rel="stylesheet" href="https://use.typekit.net/pdp4oya.css" />
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/script.js" defer></script>
+    <script src="js/aarde.js" defer></script>
   </head>
   <body>
-    <main class="stage" aria-roledescription="story">
+    <!-- Stap 6: instapbanner = het intro-scherm (Figma: Instagram story - 2).
+         "GET STARTED" opent de recap met een View Transition (de knop groeit uit tot de story) en start de muziek.
+         Na het sluiten (Escape of de sluitknop) staat hier "WATCH AGAIN". -->
+    <section class="banner intro" aria-label="Recap 2026">
+      <img class="intro__logo" src="images/logo.svg" alt="" width="94" height="122" />
+      <h1 class="intro__titel">RECAP<br />2026</h1>
+      <p class="intro__tekst">
+        See how you moved with your smartwatch this past year. Every move, every week, every effort &ndash; turned into a
+        collection just for you.
+      </p>
+      <button class="knop intro__knop" type="button">
+        <span class="knop__label">GET STARTED &rarr;</span>
+        <span class="knop__label knop__label--hover" aria-hidden="true">GET STARTED &rarr;</span>
+      </button>
+    </section>
+
+    <main class="stage" aria-roledescription="story" aria-label="Recap 2026" tabindex="-1" hidden>
       <!-- Voortgangsbalkjes: worden door JS aangemaakt, één per scherm -->
       <div class="progress" aria-hidden="true"></div>
 
@@ -25,6 +42,13 @@
         </svg>
         <svg class="pauze-knop__speel" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6 4 L20 12 L6 20 Z" />
+        </svg>
+      </button>
+
+      <!-- Stap 6: recap sluiten (ook met Escape) -->
+      <button class="sluit-knop" type="button" aria-label="Recap sluiten">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6.4 4.9 12 10.6l5.6-5.7 1.5 1.5-5.7 5.6 5.7 5.6-1.5 1.5-5.6-5.7-5.6 5.7-1.5-1.5 5.7-5.6-5.7-5.6z" />
         </svg>
       </button>
 
@@ -44,18 +68,6 @@
       <!-- Schermen: data-duur in ms. Voeg data-interactief toe aan schermen die op een antwoord wachten. -->
       <div class="screens">
         <!-- Intro (Figma: Instagram story - 2) -->
-        <section class="screen intro" data-duur="6000" data-interactief aria-label="Intro">
-          <img class="intro__logo" src="images/logo.svg" alt="" width="94" height="122" />
-          <h1 class="intro__titel">RECAP<br />2026</h1>
-          <p class="intro__tekst">
-            See how you moved with your smartwatch this past year. Every move, every week, every effort &ndash; turned into a
-            collection just for you.
-          </p>
-          <button class="knop intro__knop" type="button" data-verder>
-            <span class="knop__label">GET STARTED &rarr;</span>
-            <span class="knop__label knop__label--hover" aria-hidden="true">GET STARTED &rarr;</span>
-          </button>
-        </section>
         <!-- Deel 1: stappen (Figma: Instagram story - 5) -->
         <section class="screen led stappen" data-duur="8000" aria-label="Stappen">
           <header class="story-kop">
@@ -240,14 +252,8 @@
         </section>
         <!-- Deel 9: slaapscore (Figma: Instagram story - 16) -->
         <section class="screen led slaap" data-duur="8000" aria-label="Your average sleep score: 96. Like a baby.">
-          <!-- Draaiende pixelaarde met zon en maan (zelfde scène in de 3 slaapschermen) -->
-          <div class="aarde" style="--start: 0s" aria-hidden="true">
-            <img class="aarde__bol" src="images/aarde.svg" alt="" width="1383" height="1383" />
-            <div class="aarde__baan">
-              <img class="aarde__zon" src="images/zon.svg" alt="" width="177" height="177" />
-              <img class="aarde__maan" src="images/maan.svg" alt="" width="141" height="141" />
-            </div>
-          </div>
+          <!-- Draaiende pixelaarde met zon en maan, getekend op het LED-raster (js/aarde.js) -->
+          <canvas class="aarde__canvas" data-start="0" aria-hidden="true"></canvas>
           <header class="story-kop">
             <img class="story-kop__logo" src="images/logo.svg" alt="" width="94" height="122" />
           </header>
@@ -259,14 +265,8 @@
         </section>
         <!-- Deel 10: quiz wekker (Figma: Instagram story - 17) -->
         <section class="screen led quiz quiz--wekker" data-duur="8000" data-interactief aria-label="Quiz">
-          <!-- Draaiende pixelaarde met zon en maan (zelfde scène in de 3 slaapschermen) -->
-          <div class="aarde" style="--start: -8s" aria-hidden="true">
-            <img class="aarde__bol" src="images/aarde.svg" alt="" width="1383" height="1383" />
-            <div class="aarde__baan">
-              <img class="aarde__zon" src="images/zon.svg" alt="" width="177" height="177" />
-              <img class="aarde__maan" src="images/maan.svg" alt="" width="141" height="141" />
-            </div>
-          </div>
+          <!-- Draaiende pixelaarde met zon en maan, getekend op het LED-raster (js/aarde.js) -->
+          <canvas class="aarde__canvas" data-start="8" aria-hidden="true"></canvas>
           <header class="story-kop">
             <img class="story-kop__logo" src="images/logo.svg" alt="" width="94" height="122" />
           </header>
@@ -289,14 +289,8 @@
         </section>
         <!-- Deel 11: wekker (Figma: Instagram story - 21) -->
         <section class="screen led wekker" data-duur="8000" aria-label="Your most-frequent wake-up time was 2 pm. Not quite the early bird.">
-          <!-- Draaiende pixelaarde met zon en maan (zelfde scène in de 3 slaapschermen) -->
-          <div class="aarde" style="--start: -16s" aria-hidden="true">
-            <img class="aarde__bol" src="images/aarde.svg" alt="" width="1383" height="1383" />
-            <div class="aarde__baan">
-              <img class="aarde__zon" src="images/zon.svg" alt="" width="177" height="177" />
-              <img class="aarde__maan" src="images/maan.svg" alt="" width="141" height="141" />
-            </div>
-          </div>
+          <!-- Draaiende pixelaarde met zon en maan, getekend op het LED-raster (js/aarde.js) -->
+          <canvas class="aarde__canvas" data-start="16" aria-hidden="true"></canvas>
           <header class="story-kop">
             <img class="story-kop__logo" src="images/logo.svg" alt="" width="94" height="122" />
           </header>

@@ -1,0 +1,51 @@
+@use "variables" as *;
+
+// Stap 6: instapbanner = het intro-scherm (Figma: Instagram story - 2)
+// Zelfde 9:16-formaat als de stage, zodat de cq()-posities van .intro kloppen.
+// De knop "GET STARTED" en de stage delen een view-transition-name:
+// bij het openen groeit de knop uit tot de recap, bij het sluiten krimpt de recap terug tot de knop.
+
+.banner {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  height: min(100dvh, 177.78vw);
+  container-type: inline-size;
+  overflow: hidden;
+  color: $kleur-licht;
+}
+
+.banner[hidden] {
+  display: none;
+}
+
+.banner .intro__knop {
+  view-transition-name: recap;
+}
+
+.stage {
+  view-transition-name: recap;
+}
+
+.stage:focus {
+  outline: none; // focus gaat bij het openen naar de story zelf
+}
+
+// ----- Overgang -----
+::view-transition-group(recap) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+// Fallback zonder View Transitions (of met minder beweging): de recap faadt in
+.stage.is-infaden {
+  animation: stage-in 0.4s ease both;
+}
+
+@keyframes stage-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

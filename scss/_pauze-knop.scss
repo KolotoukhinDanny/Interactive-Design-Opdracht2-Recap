@@ -3,7 +3,8 @@
 // Stap 5: zichtbare pauzeknop, rechts in de kop op de hoogte van het logo
 // Stap 4: de dempknop staat er links naast, in dezelfde stijl
 .pauze-knop,
-.geluid-knop {
+.geluid-knop,
+.sluit-knop {
   position: absolute;
   z-index: 20;
   top: cq(42.12 + $kop-verschuiving + 21); // verticaal gecentreerd op het logo
@@ -64,4 +65,10 @@
 
 .geluid-knop[aria-pressed="true"] .geluid-knop__uit {
   display: block;
+}
+
+// Stap 6: sluitknop links in de kop
+.sluit-knop {
+  right: auto;
+  left: cq(60);
 }

@@ -1,87 +1,13 @@
 @use "../variables" as *;
 
 // Draaiende pixelaarde met zon en maan (Figma: Instagram story - 16, 17 en 21)
-//   De aarde draait 1 keer per 20 s tegen de klok in,
-//   zon en maan draaien er 2 keer per 20 s omheen, met de klok mee.
-// Elk scherm geeft een --start mee (0s, -8s, -16s) zodat de scène verder lijkt te draaien
-// van het ene scherm naar het volgende in plaats van opnieuw te beginnen.
-// De afbeeldingen hebben 30 px extra rand voor de gloed, vandaar de -30 in de posities.
-$aarde-ronde: 20s;
-$rand: 30;
-
-.aarde {
+// Getekend door js/aarde.js op een canvas, puntje per puntje op het LED-raster.
+// Het canvas dekt de onderkant van het scherm (vanaf y = 1125 in Figma-pixels).
+.aarde__canvas {
   position: absolute;
-  inset: 0;
-  overflow: hidden;
+  top: cq(1125);
+  left: 0;
+  width: 100%;
+  height: cq(1920 - 1125);
   pointer-events: none;
-}
-
-// Figma "Earth (spins)": 1323 x 1323 op (-121.5, 1369.5)
-.aarde__bol {
-  position: absolute;
-  left: cq(-121.5 - $rand);
-  top: cq(1369.5 - $rand);
-  width: cq(1323 + 2 * $rand);
-  height: auto;
-  will-change: transform;
-}
-
-// Figma "Sun & moon orbit": 1680 x 1680 op (-300, 1191), zelfde middelpunt als de aarde
-.aarde__baan {
-  position: absolute;
-  left: cq(-300);
-  top: cq(1191);
-  width: cq(1680);
-  height: cq(1680);
-  will-change: transform;
-}
-
-.aarde__zon,
-.aarde__maan {
-  position: absolute;
-  height: auto;
-}
-
-.aarde__zon {
-  left: cq(781.5 - $rand);
-  top: cq(-58.5 - $rand);
-  width: cq(117 + 2 * $rand);
-}
-
-.aarde__maan {
-  left: cq(799.5 - $rand);
-  top: cq(1639.5 - $rand);
-  width: cq(81 + 2 * $rand);
-}
-
-.screen.is-actief {
-  .aarde__bol {
-    animation: aarde-draai $aarde-ronde linear var(--start, 0s) infinite;
-  }
-
-  .aarde__baan {
-    animation: aarde-baan #{$aarde-ronde * 0.5} linear calc(var(--start, 0s) * 2) infinite;
-  }
-}
-
-@keyframes aarde-draai {
-  to {
-    rotate: -360deg;
-  }
-}
-
-@keyframes aarde-baan {
-  to {
-    rotate: 360deg;
-  }
-}
-
-// Minder beweging: alles staat stil
-@media (prefers-reduced-motion: reduce) {
-  .screen.is-actief {
-    .aarde__bol,
-    .aarde__baan {
-      animation: none;
-    }
-  }
 }
